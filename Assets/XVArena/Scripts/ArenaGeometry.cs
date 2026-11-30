@@ -5,6 +5,46 @@ namespace XVArena
 {
     internal static class ArenaGeometry
     {
+        private static readonly Vector3[] Corners = { new Vector3(-.5f,0,-.5f), new Vector3(-.5f,0,.5f), new Vector3(.5f,0,.5f), new Vector3(.5f,0,-.5f) };
+        private static readonly Vector3 CrackOrigin = new Vector3(.04f,0,-.02f);
+
+        public static Vector3 FragmentCenter(int index)
+        { return (CrackOrigin+Corners[index]+Corners[(index+1)%4])/3; }
+
+        public static Mesh Fragment(int index)
+        {
+            Vector3 center=FragmentCenter(index);
+            var m=new Mesh { name="Arena fragment "+index };
+            m.vertices=new[] { CrackOrigin-center,Corners[index]-center,Corners[(index+1)%4]-center };
+            m.triangles=new[] { 0,1,2 }; m.RecalculateBounds(); return m;
+        }
+
+        public static Mesh Cracks(int stage)
+        {
+            var vertices=new List<Vector3>(); var triangles=new List<int>();
+            float width=.016f+stage*.009f;
+            for(int ray=0;ray<4;ray++)
+            {
+                Vector3 end=Corners[ray]*.94f;
+                Vector3 side=Vector3.Cross(Vector3.up,(end-CrackOrigin).normalized);
+                var points=new[] { CrackOrigin,Vector3.Lerp(CrackOrigin,end,.24f)+side*.045f,
+                    Vector3.Lerp(CrackOrigin,end,.52f)-side*.035f,Vector3.Lerp(CrackOrigin,end,.76f)+side*.025f,end };
+                int count=stage==0?1:stage==1?2:4;
+                for(int s=0;s<count;s++) AddLine(vertices,triangles,points[s],points[s+1],width);
+                if(stage>0) AddLine(vertices,triangles,points[1],points[1]+side*.15f,width*.65f);
+            }
+            var mesh=new Mesh { name="Arena cracks stage "+(stage+1) };
+            mesh.SetVertices(vertices); mesh.SetTriangles(triangles,0); mesh.RecalculateBounds(); return mesh;
+        }
+
+        private static void AddLine(List<Vector3> vertices,List<int> triangles,Vector3 start,Vector3 end,float width)
+        {
+            Vector3 side=Vector3.Cross(Vector3.up,(end-start).normalized)*width*.5f;
+            int i=vertices.Count;
+            vertices.Add(start-side); vertices.Add(end-side); vertices.Add(end+side); vertices.Add(start+side);
+            triangles.AddRange(new[] { i,i+1,i+2,i,i+2,i+3 });
+        }
+
         public static Mesh Quad()
         {
             var m = new Mesh { name = "Arena quad XZ" };

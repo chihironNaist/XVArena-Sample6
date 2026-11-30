@@ -41,6 +41,7 @@ namespace XVArena
         private Transform board;
         private Material material;
         private Mesh quad, ring, disk, diamond;
+        private readonly Mesh[] crackMeshes=new Mesh[3], fragmentMeshes=new Mesh[4];
         private MaterialPropertyBlock tint;
         private TileVisual[,] tiles;
         private readonly MeshRenderer[] playerRings = new MeshRenderer[2];
@@ -67,8 +68,11 @@ namespace XVArena
 
         private sealed class TileVisual
         {
-            public MeshRenderer Fill, Border, Crystal, CrystalCore, Pending, HazardA, HazardB;
-            public long LastRedAction, LastArmedAction;
+            public MeshRenderer Cracks;
+            public MeshFilter CrackFilter;
+            public readonly MeshRenderer[] Fragments=new MeshRenderer[4];
+            public MeshRenderer Fill, Border, Crystal, CrystalCore;
+            public long LastBreakAction, LastArmedAction;
         }
 
         private void Awake()
@@ -80,6 +84,8 @@ namespace XVArena
             material = new Material(shader);
             quad = ArenaGeometry.Quad(); ring = ArenaGeometry.Ring(.88f, 48);
             disk = ArenaGeometry.Ring(0, 48); diamond = ArenaGeometry.Diamond();
+            for(int i=0;i<crackMeshes.Length;i++) crackMeshes[i]=ArenaGeometry.Cracks(i);
+            for(int i=0;i<fragmentMeshes.Length;i++) fragmentMeshes[i]=ArenaGeometry.Fragment(i);
             board = new GameObject("Floor content - XZ").transform;
             board.SetParent(transform, false);
             if (floorCamera == null)
@@ -137,13 +143,12 @@ namespace XVArena
                 var v = new TileVisual();
                 v.Border = Shape("Border "+c, quad, LocalCell(c,.008f), new Vector3(.96f,1,.96f)*cellMetres, Color.white);
                 v.Fill = Shape("Tile "+c, quad, LocalCell(c,.012f), new Vector3(.88f,1,.88f)*cellMetres, Color.white);
-                v.Pending = Shape("Stomp timer "+c, ring, LocalCell(c,.08f), new Vector3(.68f,1,.68f)*cellMetres, Color.white);
                 v.Crystal = Shape("Crystal "+c, diamond, LocalCell(c,.14f), new Vector3(.34f,1,.34f)*cellMetres, new Color(.76f,.53f,1));
                 v.CrystalCore = Shape("Crystal glint "+c, diamond, LocalCell(c,.15f), new Vector3(.11f,1,.15f)*cellMetres, new Color(.97f,.92f,1));
-                v.HazardA = Shape("Danger A "+c, quad, LocalCell(c,.035f), new Vector3(.48f,1,.065f)*cellMetres, new Color(1,.55f,.40f));
-                v.HazardB = Shape("Danger B "+c, quad, LocalCell(c,.036f), new Vector3(.48f,1,.065f)*cellMetres, new Color(1,.55f,.40f));
-                v.HazardA.transform.localRotation=Quaternion.Euler(0,45,0);
-                v.HazardB.transform.localRotation=Quaternion.Euler(0,-45,0);
+                v.Cracks=Shape("Cracks "+c,crackMeshes[0],LocalCell(c,.027f),new Vector3(.88f,1,.88f)*cellMetres,new Color(1,.08f,.10f));
+                v.CrackFilter=v.Cracks.GetComponent<MeshFilter>();
+                for(int i=0;i<4;i++)
+                    v.Fragments[i]=Shape("Fragment "+i+" "+c,fragmentMeshes[i],LocalCell(c,.022f),Vector3.one,new Color(.8f,.36f,.06f));
                 tiles[x,z] = v;
             }
             for (int p=0;p<2;p++)
@@ -294,56 +299,42 @@ namespace XVArena
                 Color border=new Color(.28f,.46f,.56f);
                 float size=.88f*cellMetres;
                 bool armed=t.Phase==TilePhase.Armed;
-                bool centerPulse=t.Phase==TilePhase.Solid && now<t.CenterPulseUntil;
-                // Keep the floor still: warning is a gentle one-second orange brightness cycle.
+                bool broken=t.Phase==TilePhase.Broken;
+                // Only the cracks warn of collapse; the tile itself keeps its normal appearance.
                 PoseTilePart(v.Fill,c,.012f);
                 PoseTilePart(v.Border,c,.008f);
                 PoseTilePart(v.Crystal,c,.14f);
                 PoseTilePart(v.CrystalCore,c,.15f);
-                PoseTilePart(v.Pending,c,.08f);
-                v.Fill.enabled=true;
-                if(t.Phase==TilePhase.Broken)
+                v.Fill.enabled=v.Border.enabled=!broken;
+                if(broken)
                 {
-                    // A stable red area remains visible for the entire hazard period.
-                    fill=new Color(.48f,.045f,.07f); border=new Color(.9f,.16f,.20f);
-                    if(v.LastRedAction!=t.ActionId)
+                    if(v.LastBreakAction!=t.ActionId)
                     {
-                        v.LastRedAction=t.ActionId;
-                        Write(new ArenaEvent { Type="red_visual_applied",Player=t.Owner,Cell=c,ActionId=t.ActionId,
-                            Time=now,ScheduledAt=t.ScheduledBreakAt,Source=t.Source,Detail="CPU material update; NOT photon onset" });
+                        v.LastBreakAction=t.ActionId;
+                        Write(new ArenaEvent { Type="tile_hidden_visual_applied",Player=t.Owner,Cell=c,ActionId=t.ActionId,
+                            Time=now,ScheduledAt=t.ScheduledBreakAt,Source=t.Source,Detail="tile and border hidden; fragments clear in 0.35 s; CPU update; NOT photon onset" });
                     }
                 }
                 else
                 {
-                    v.LastRedAction=0;
-                    if(armed)
+                    v.LastBreakAction=0;
+                    if(armed && now-t.RequestedAt>=model.Rules.BreakDelay*.08)
                     {
-                        float brightness=.5f+.5f*Mathf.Cos((float)(now-t.RequestedAt)*Mathf.PI*2);
-                        fill=Color.Lerp(new Color(.32f,.13f,.035f),new Color(.78f,.38f,.07f),brightness);
-                        border=new Color(1,.65f,.20f); // Always visible, including the dim phase.
                         if(v.LastArmedAction!=t.ActionId)
                         {
                             v.LastArmedAction=t.ActionId;
                             Write(new ArenaEvent { Type="warning_visual_started",Player=t.Owner,Cell=c,ActionId=t.ActionId,
-                                Time=now,ScheduledAt=t.ScheduledBreakAt,Source=t.Source,Detail="orange brightness cycle 1 Hz; CPU material update; NOT photon onset" });
+                                Time=now,ScheduledAt=t.ScheduledBreakAt,Source=t.Source,Detail="red cracks only; no fill tint or flashing; CPU update; NOT photon onset" });
                         }
                     }
                     else
                     {
                         v.LastArmedAction=0;
-                        if(centerPulse) { fill=new Color(.035f,.30f,.19f); border=new Color(.24f,.9f,.55f); }
                     }
                 }
                 v.Fill.transform.localScale=new Vector3(size,1,size);
                 ArenaGeometry.Tint(v.Fill,fill,tint); ArenaGeometry.Tint(v.Border,border,tint);
-                v.HazardA.enabled=v.HazardB.enabled=t.Phase==TilePhase.Broken;
-                v.Pending.enabled=armed || centerPulse;
-                if(v.Pending.enabled)
-                {
-                    float s=.68f*cellMetres;
-                    v.Pending.transform.localScale=new Vector3(s,1,s);
-                    ArenaGeometry.Tint(v.Pending,armed?new Color(1,.72f,.2f):new Color(.25f,1,.7f),tint);
-                }
+                UpdateFracture(v,c,t,now);
                 v.Crystal.enabled=v.CrystalCore.enabled=t.HasCrystal;
                 if(t.HasCrystal)
                 {
@@ -361,19 +352,40 @@ namespace XVArena
                 playerRings[p].transform.localScale=new Vector3(size,1,size);
                 ArenaGeometry.Tint(playerRings[p],model.IsInvulnerable(p,now)?Color.white:playerColors[p],tint);
             }
-            hover.enabled=validHover && !PointerOverHud() && !projectionMode;
+            hover.enabled=validHover && !PointerOverHud() && !projectionMode && model.At(hoverCell).Phase!=TilePhase.Broken;
             if(hover.enabled) hover.transform.localPosition=LocalCell(hoverCell,.18f);
-            destinationRing.enabled=hasDestination[selected];
+            destinationRing.enabled=hasDestination[selected] && model.At(destinations[selected]).Phase!=TilePhase.Broken;
             if(destinationRing.enabled) destinationRing.transform.localPosition=LocalCell(destinations[selected],.19f);
         }
 
         private void PoseTilePart(MeshRenderer part, GridCell cell, float height)
         { part.transform.localPosition=LocalCell(cell,height); part.transform.localRotation=Quaternion.identity; }
 
+        private void UpdateFracture(TileVisual visual,GridCell cell,TileState tile,double now)
+        {
+            bool armed=tile.Phase==TilePhase.Armed, broken=tile.Phase==TilePhase.Broken;
+            float progress=Mathf.Clamp01((float)((now-tile.RequestedAt)/model.Rules.BreakDelay));
+            float breakProgress=broken?Mathf.Clamp01((float)(now-tile.BrokenAt)/.35f):1;
+            visual.Cracks.enabled=armed && progress>=.08f;
+            int stage=broken || progress>=.66f?2:progress>=.33f?1:0;
+            visual.CrackFilter.sharedMesh=crackMeshes[stage];
+            for(int i=0;i<4;i++)
+            {
+                var fragment=visual.Fragments[i];
+                fragment.enabled=broken && breakProgress<1;
+                // Pieces separate inside their own tile; the floor and camera never shake.
+                float scale=.88f*(1-Mathf.SmoothStep(0,1,breakProgress));
+                fragment.transform.localPosition=LocalCell(cell,.022f)+ArenaGeometry.FragmentCenter(i)*(.88f*cellMetres);
+                fragment.transform.localScale=new Vector3(scale,1,scale)*cellMetres;
+                Color normal=(cell.X+cell.Z)%2==0?new Color(.10f,.20f,.27f):new Color(.13f,.25f,.32f);
+                ArenaGeometry.Tint(fragment,normal,tint);
+            }
+        }
+
         private void OnEvent(ArenaEvent e)
         {
             if(e.Type=="stomp_requested")
-            { requests[e.ActionId]=e.Time; status="P"+(e.Player+1)+" CROSS STOMP! Green center stays safe; orange neighbours blink slowly, then turn red."; }
+            { requests[e.ActionId]=e.Time; status="P"+(e.Player+1)+" CROSS STOMP! Red cracks spread, then tiles break away. Center stays intact."; }
             if(e.Type=="break_state_changed")
             {
                 double requested;
@@ -463,6 +475,7 @@ namespace XVArena
             Rect rect=PreviewRect();
             for(int z=0;z<rows;z++) for(int x=0;x<columns;x++)
             {
+                if(model.At(new GridCell(x,z)).Phase==TilePhase.Broken) continue;
                 Vector3 p=floorCamera.WorldToViewportPoint(transform.TransformPoint(LocalCell(new GridCell(x,z),.3f)));
                 float sx=(rect.x+p.x*rect.width)*1920/Math.Max(1,Screen.width);
                 float sy=(rect.y+(1-p.y)*rect.height)*1080/Math.Max(1,Screen.height);
@@ -486,6 +499,8 @@ namespace XVArena
             if(material!=null) Destroy(material);
             if(quad!=null) Destroy(quad); if(ring!=null) Destroy(ring);
             if(disk!=null) Destroy(disk); if(diamond!=null) Destroy(diamond);
+            foreach(var mesh in crackMeshes) if(mesh!=null) Destroy(mesh);
+            foreach(var mesh in fragmentMeshes) if(mesh!=null) Destroy(mesh);
         }
     }
 }

@@ -39,7 +39,7 @@ namespace XVArena
         {
             if (LastError != null) return;
             string[] fields = {
-                session, "mouse_keyboard_cross_blink_v0_3", (++sequence).ToString(), e.Type,
+                session, "mouse_keyboard_red_cracks_v0_5", (++sequence).ToString(), e.Type,
                 e.Player < 0 ? "" : (e.Player + 1).ToString(), e.Cell.X < 0 ? "" : e.Cell.ToString(),
                 e.ActionId == 0 ? "" : e.ActionId.ToString(), e.CrystalId == 0 ? "" : e.CrystalId.ToString(), e.Source,
                 N(e.Time), N(e.Time - start), e.ScheduledAt == 0 ? "" : N(e.ScheduledAt),

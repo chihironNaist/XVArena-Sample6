@@ -12,7 +12,8 @@
 | [Reports/2026-11-17_152118_984_play/REPORT.md](Reports/2026-11-17_152118_984_play/REPORT.md) | 構成整理直後のUnity実行検証・実入力・画像 |
 | [Reports/2026-11-17_161003_096_play/REPORT.md](Reports/2026-11-17_161003_096_play/REPORT.md) | 48マス・6m×8mへの調整、PC操作、検証・画像 |
 | [Reports/2026-11-17_164048_944_play/REPORT.md](Reports/2026-11-17_164048_944_play/REPORT.md) | 十字攻撃・中心保持・半減・回数回復の追加時の記録（揺れる旧表示） |
-| [Reports/2026-11-17_170249_011_play/REPORT.md](Reports/2026-11-17_170249_011_play/REPORT.md) | 最新：ゆっくりしたオレンジの明滅、赤い危険領域、通常マスの視認性改善 |
+| [Reports/2026-11-17_170249_011_play/REPORT.md](Reports/2026-11-17_170249_011_play/REPORT.md) | ゆっくりしたオレンジの明滅、赤い危険領域、通常マスの視認性改善 |
+| [Reports/2026-11-30_cracks/REPORT.md](Reports/2026-11-30_cracks/REPORT.md) | 最新：段階的に広がる亀裂と4つの破片。Play表示は要確認 |
 
 新しい作業の変更報告・検証ログ・画像は `README/Reports/<日付_作業名>/` に保存します。
 `Reports/2026-11-16_import/` は前回の記録です。古い配置の説明を含むため、現在の手順には上記文書を使ってください。

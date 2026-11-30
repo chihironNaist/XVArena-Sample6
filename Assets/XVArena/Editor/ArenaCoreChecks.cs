@@ -145,7 +145,7 @@ namespace XVArena.Diagnostics
             }
             var lines=File.ReadAllLines(path);
             Check(lines.Length==2,"CSV flushed");
-            Check(lines[1].Split(',').Length==22 && lines[1].Contains("mouse_keyboard_cross_blink_v0_3"),"CSV schema stable and condition versioned");
+            Check(lines[1].Split(',').Length==22 && lines[1].Contains("mouse_keyboard_red_cracks_v0_5"),"CSV schema stable and condition versioned");
             Check(lines[1].Split(',')[19]==""&&lines[1].Split(',')[20]=="","VICON fields remain empty");
             File.Delete(path); Directory.Delete(dir);
             return "PASS: "+assertions+" assertions (cross, center, charge, immunity, penalty, overlap, paths, reset, CSV).";

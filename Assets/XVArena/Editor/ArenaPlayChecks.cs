@@ -18,13 +18,14 @@ namespace XVArena.Editor
         private static double started, stageTime, firstStomp;
         private static bool warningCaptured;
         private static bool dimWarningCaptured;
-        private static float minimumWarningRed, maximumWarningRed;
+        private static Color hazardNormalColor, centerNormalColor;
         private static Vector3 hazardPosition, centerPosition;
+        private static readonly HashSet<string> crackStages=new HashSet<string>();
         private static string directory;
         private static readonly List<string> checks=new List<string>();
         private static readonly List<string> errors=new List<string>();
         private static readonly List<ArenaEvent> events=new List<ArenaEvent>();
-        private static readonly string[] images={"01_movement_score.png","04_cross_warning.png","04b_warning_dim.png","02_break.png","05_half_penalty.png","06_recharge.png","03_reset.png"};
+        private static readonly string[] images={"01_movement_score.png","04_cross_warning.png","04b_crack_growth.png","02_break.png","05_half_penalty.png","06_recharge.png","03_reset.png"};
 
         [MenuItem("XV Arena/Run Play Checks")]
         public static void Run()
@@ -39,7 +40,7 @@ namespace XVArena.Editor
             directory=Path.GetFullPath(Path.Combine(Application.dataPath,"../README/Reports",DateTime.Now.ToString("yyyy-MM-dd_HHmmss_fff")+"_play"));
             Directory.CreateDirectory(directory);
             checks.Clear(); errors.Clear(); events.Clear(); stage=0; warningCaptured=false; dimWarningCaptured=false;
-            minimumWarningRed=float.MaxValue; maximumWarningRed=float.MinValue;
+            crackStages.Clear();
             started=stageTime=Time.realtimeSinceStartupAsDouble;
             Application.logMessageReceived+=OnLog; EditorApplication.update+=Tick;
             Debug.Log("Cross Play checks started; do not operate the game. Report: "+directory);
@@ -90,6 +91,7 @@ namespace XVArena.Editor
                     Require(game.RequestStomp(0,"play_validation"),"Cross request rejected.");
                     arms=model.CrossNeighbours(center); hazard=arms[0]; firstStomp=model.At(hazard).RequestedAt;
                     hazardPosition=Tile(hazard).localPosition; centerPosition=Tile(center).localPosition;
+                    hazardNormalColor=TileColor(hazard); centerNormalColor=TileColor(center);
                     Require(arms.Count==4 && arms.All(c=>model.At(c).Phase==TilePhase.Armed),"Four arms not armed immediately.");
                     Require(model.At(center).Phase==TilePhase.Solid && model.StompCharges[0]==1,"Center or charge invalid.");
                     stage=2;
@@ -105,28 +107,35 @@ namespace XVArena.Editor
                             Require(Quaternion.Angle(Tile(hazard).localRotation,Quaternion.identity)<.01f && Quaternion.Angle(Tile(center).localRotation,Quaternion.identity)<.01f,"Warning tiles must not wobble.");
                             Require((Tile(hazard).localPosition-hazardPosition).sqrMagnitude<.000001f && (Tile(center).localPosition-centerPosition).sqrMagnitude<.000001f,"Warning tiles must not move.");
                             var color=TileColor(hazard);
-                            Require(color.r>color.g && color.g>color.b,"Warning is not orange.");
-                            Require(TileColor(center).g>TileColor(center).r,"Safe center not green.");
-                            minimumWarningRed=Mathf.Min(minimumWarningRed,color.r); maximumWarningRed=Mathf.Max(maximumWarningRed,color.r);
+                            Require(color==hazardNormalColor && TileColor(center)==centerNormalColor,"Warning must not recolor tile fills.");
+                            var cracks=game.transform.Find("Floor content - XZ/Cracks "+hazard);
+                            if(now-firstStomp>.12) Require(cracks.GetComponent<MeshRenderer>().enabled,"Cracks not visible on warning tile.");
+                            crackStages.Add(cracks.GetComponent<MeshFilter>().sharedMesh.name);
+                            var crackBlock=new MaterialPropertyBlock(); cracks.GetComponent<MeshRenderer>().GetPropertyBlock(crackBlock);
+                            var crackColor=crackBlock.GetColor("_Color");
+                            Require(crackColor.r>.9f && crackColor.g<.15f,"Cracks must be red.");
+                            Require(!game.transform.Find("Floor content - XZ/Cracks "+center).GetComponent<MeshRenderer>().enabled,"Safe center must not crack.");
                             if(!warningCaptured) { Capture("04_cross_warning.png"); warningCaptured=true; }
-                            if(now-firstStomp>.45 && !dimWarningCaptured) { Capture("04b_warning_dim.png"); dimWarningCaptured=true; }
+                            if(now-firstStomp>.45 && !dimWarningCaptured) { Capture("04b_crack_growth.png"); dimWarningCaptured=true; }
                         }
                     }
                     if(tile.Phase!=TilePhase.Broken) return;
-                    Require(warningCaptured && dimWarningCaptured && maximumWarningRed-minimumWarningRed>.25f,"Orange brightness cycle not observed.");
+                    Require(warningCaptured && dimWarningCaptured,"Crack growth not sampled.");
+                    Require(crackStages.Count==3,"All three crack growth stages must appear.");
                     Require(arms.All(c=>model.At(c).Phase==TilePhase.Broken),"Not all arms collapsed.");
                     Require(tile.BrokenAt>=tile.ScheduledBreakAt && tile.BrokenAt-tile.ScheduledBreakAt<.5,"Invalid collapse timing.");
                     Require(model.At(center).Phase==TilePhase.Solid && model.Scores[0]==centerScore,"Own center damaged caster.");
-                    checks.Add("PASS stationary orange warning with slow brightness variation, four-arm hazard, retained green center; delay "+(tile.BrokenAt-firstStomp).ToString("F6")+" seconds.");
+                    checks.Add("PASS three red crack growth stages, unchanged tile fills, four-arm hazard, retained uncracked center; delay "+(tile.BrokenAt-firstStomp).ToString("F6")+" seconds.");
                     stageTime=now; stage=3;
                 }
                 else if(stage==3)
                 {
-                    var color=TileColor(hazard);
-                    if(color.g>=.1f && now-stageTime<.1) return;
-                    Require(color.r>.4f && color.g<.1f,"Danger area not set red.");
+                    if(now-stageTime<.12) return;
+                    Require(!Tile(hazard).GetComponent<MeshRenderer>().enabled,"Broken tile fill must be hidden.");
                     Require(Tile(center).GetComponent<MeshRenderer>().enabled,"Center renderer disappeared.");
-                    checks.Add("PASS steady red danger area and persistent center renderer."); Capture("02_break.png");
+                    for(int piece=0;piece<4;piece++)
+                        Require(game.transform.Find("Floor content - XZ/Fragment "+piece+" "+hazard).GetComponent<MeshRenderer>().enabled,"Breaking fragment missing.");
+                    checks.Add("PASS breaking fragments, hidden tile fill, retained center."); Capture("02_break.png");
                     model.Scores[1]=8; // Controlled starting score; actual movement may collect more crystals.
                     game.SetDestination(1,hazard); stage=4;
                 }
@@ -136,8 +145,9 @@ namespace XVArena.Editor
                     Require(hit!=null && hit.Source=="hazard_entry","Entering hole did not apply penalty.");
                     Require(DetailInt(hit,"after")==DetailInt(hit,"before")/2,"Penalty was not floor-half.");
                     hitScore=model.Scores[1]; Require(model.IsInvulnerable(1,now),"Damage protection missing.");
-                    Require(Tile(hazard).GetComponent<MeshRenderer>().enabled && (Tile(hazard).localPosition-hazardPosition).sqrMagnitude<.000001f,"Danger area disappeared or sank.");
-                    Require(TileColor(hazard).r>.4f && TileColor(hazard).g<.1f,"Red danger area did not persist.");
+                    foreach(string part in new[] { "Tile ","Border ","Cracks ","Fragment 0 ","Fragment 1 ","Fragment 2 ","Fragment 3 " })
+                        Require(!game.transform.Find("Floor content - XZ/"+part+hazard).GetComponent<MeshRenderer>().enabled,"Broken area must remain empty: "+part);
+                    Require(game.transform.Find("Floor content - XZ/Danger A "+hazard)==null,"Danger X marker should not exist.");
                     checks.Add("PASS moving into hazard halves score, rounded down, with damage protection."); Capture("05_half_penalty.png"); stage=5;
                 }
                 else if(stage==5)
