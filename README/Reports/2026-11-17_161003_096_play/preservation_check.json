@@ -1,0 +1,1570 @@
+{
+  "checkedFiles": 391,
+  "mismatches": [],
+  "expected": [
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Editor.meta",
+      "Hash": "D571356795A70390520A5A118D91E3331BC228E4E4A387ABF7884E585349D9B0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Prefabs.meta",
+      "Hash": "D46890BF92FF5D4F1CE38E5906A4BA40D3B0873679C7A842CD9AA4E5BF7D385A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Resources.meta",
+      "Hash": "1F4B2087DE90DB434D33E1DB0A4AC3E267799157CE0FB53F2FFFAF56F321405E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scenes.meta",
+      "Hash": "324D76B5AA8484A968B3B7CF4C5AC5B4A55AA31CB3DCCA66C09ABFABF08C653E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts.meta",
+      "Hash": "D5019DC9D6DBB5A93801A953F485BCFDCF1B4934021161A39BC4C70DF47C29FC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Editor\\ArenaCoreChecks.cs.meta",
+      "Hash": "23C6D8EE3617BB8F22F1A4095CD0FFA91BB3D1408D5757D6BC200DDDCDDBC7A3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Editor\\ArenaEditorMenu.cs.meta",
+      "Hash": "7D09C345C2C74872960E9B48B617E45CAE333383112CB6CB2B49F9965F7C2302"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Editor\\ArenaPlayChecks.cs.meta",
+      "Hash": "8D04D39F8EC5A5FEF1EF0D3864FA433839DA25D1C883AF64F172905A5145868B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Editor\\XVArena.Editor.asmdef.meta",
+      "Hash": "3D266DDCC9E41D086E71B0CE4821496465E41E6A4F5FAC168220890CFA3DFA41"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Prefabs\\StarHarvestRoot.prefab.meta",
+      "Hash": "6AB0D4437F57ED88F5D4009274A7E96822FA5FDD8C2924340C676BB2EB90F47E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Resources\\XVArenaFlat.shader.meta",
+      "Hash": "FBD43024A1C92B6378EDE09CC33482552B21B85138DAB2838E2E598B6BE207BD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scenes\\StarHarvest.unity.meta",
+      "Hash": "F251D24C408E7C06B001ECDF8B26B4B07269BD4792B35FF897D31B4E86B6712F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts\\ArenaCsvLog.cs.meta",
+      "Hash": "90E7ECA5264E3A08625E5FD711D97142980CF9BAFCD6FE7C14E9AC6058B21C07"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts\\ArenaGeometry.cs.meta",
+      "Hash": "9FF994AB9A06FA2947878F55CE429AA8BBF2331FB95899B03E429B9CE0BF96E1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts\\ArenaPrototype.cs.meta",
+      "Hash": "3CA5E9B9CBAD8A667332717C5164C96C1C1C9D250247731952ECD28F3825B7FF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts\\ArenaSimulation.cs.meta",
+      "Hash": "4C2D4A6AC13541CA4211907A2EB9CE4F63B9AB3AA19E4BB7A02BC9B072C9C3A2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArena\\Scripts\\XVArena.Runtime.asmdef.meta",
+      "Hash": "C211113E580B5328BCC1A7822BB8D1069C03D641879CBEBEE602175E01351E9C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Editor.meta",
+      "Hash": "3B8F5B85B15B6EC6D7F82E952FFF91192BC8427352453117937D4C2B1BED5345"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox.meta",
+      "Hash": "6950BC9403A30FC43F127EAC61EF81B632C0E61DC05F9C71469A087D7239431F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Projection.meta",
+      "Hash": "2020C25AEC02ED584826115CAEA3A473E5E3A654E44D8F7206EB0ABD4D538857"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scenes.meta",
+      "Hash": "512CE208109A86D8FA96F168DDC7A0E0029D4F1986FDF9FAE0C627756D8D8432"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scripts.meta",
+      "Hash": "D34058D9CE79C1CCD04C7A9428CD342245FDF71D2F86583047F752C24A1FBEF3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Editor\\ArenaIntegrationMenu.cs",
+      "Hash": "2B7BE51F1A3020E6B5ECB6A3DFE0EC128323DE9E0B92A3F65B164DCD0D5A951D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Editor\\ArenaIntegrationMenu.cs.meta",
+      "Hash": "A64E047BD8014549860CFB2417D89E3B291A5D4BA977DD182FFB4BCAB46393DB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Editor\\MrealHapticEditorFix.cs",
+      "Hash": "D78F712CB318D015A7E1F9C8EAAD0E99F400E18AADBCD10A66B0A0A43E779301"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Editor\\MrealHapticEditorFix.cs.meta",
+      "Hash": "46C7AA87284E80ABCD0B8AE2F1EC2E82252FFFE24A6BEB856A659411A9A46A98"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\ActionVerifier.cs",
+      "Hash": "5D4A5B001E9D3CF930E75AACD966C52C25678D60DE6897C121868244F221D30C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\ActionVerifier.cs.meta",
+      "Hash": "6FE184414F2C8F45C04B9063B6EC711FE0C5457A1A4B069B2D34153477C7F0C8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\AIRStateSender.cs",
+      "Hash": "19911D52ED07DC523B1FDC77A0401EFC2AEC22D6A8E14B927FCC69A2BE40657C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\AIRStateSender.cs.meta",
+      "Hash": "14C5E38874C85A64914396B98C628E0A4546BE49885A97766CCDABF7939BBECF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Capsule.prefab",
+      "Hash": "C7A5DAD278CA7C40C0232FF29297DCBDA7E18FABD001EFC95FCA0C4CBD7C0641"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Capsule.prefab.meta",
+      "Hash": "7040D72C06208D6099C420291B611661F4782A4391EAA280EB4F7F5DC3615E16"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\CoreContents.prefab",
+      "Hash": "32B8A07E9EFDBCF0C2A352DA938B1B24964A373DA2C5B63CDB59279ACBFACCFC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\CoreContents.prefab.meta",
+      "Hash": "DBCCE5B46BFC8A3822CFCA6DF499ED0077A94684C182C80CC2034F77B2FCDF38"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\DebugTools.prefab",
+      "Hash": "09830C3F2BDC515EB9C89009963D825282A49D31D96A902D9045E46D78A312AC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\DebugTools.prefab.meta",
+      "Hash": "0CEF282D3F8DDAFBC8F59BC6CB63A1270FAAFBEA0C55BA6C2CCBA0055E59F276"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\ExperienceLogger.cs",
+      "Hash": "BA55AE03EB270FB864AD0962D31C8D912ADAA647BDB7EE68EFA62731F788D760"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\ExperienceLogger.cs.meta",
+      "Hash": "E09D3955D51752409AE90364EA57755B0FF7B5339100DF0C87A56D71B238C87D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font.meta",
+      "Hash": "6E0FB637FA78B47DCDC8A57A389D02E013E06032BF2A17B01B1BC01D5BB87846"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\HumanEvaluator.cs",
+      "Hash": "5CB9D3E4313F40B305038440483D52EE8DA878A6A70CC16802E9E834CCA641B0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\HumanEvaluator.cs.meta",
+      "Hash": "07675997B8B296BDC46B0375A58CCEC681757A8632601599B06CBA3DC34779CF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\PermissionChecker.cs",
+      "Hash": "6A06BF9AAD45ED162365A02F97383BD5ECECE3EB0F40F1A3EA279D5E18F07108"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\PermissionChecker.cs.meta",
+      "Hash": "05EA95A11D98CA61FEA3BEE9603B4C4265E70BADF15F7D07E289E008DB26C3A8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\SandboxRuntime.prefab",
+      "Hash": "E254ECD733A49267706184BBCF76146869AF525349EE09A47136125A721501FF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\SandboxRuntime.prefab.meta",
+      "Hash": "996D697006B0F74225C9D026BEB4956B9A30325DE84E686B87FA3F548F13BEF0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\TcpSpeechReceiver.cs",
+      "Hash": "17D37D607AA164D35F0ED78BE749BC3F840075E5DB8A3E052C824978BF634E07"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\TcpSpeechReceiver.cs.meta",
+      "Hash": "887E7603012224872F4C0F8746EB95CA51BB5F06CBF03DD8709729741B35DA20"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font\\Noto_Sans_JP.meta",
+      "Hash": "CB2AF58340E11206C673D12C27DC38DF6732B8E002C5EA471B2DEEE9970304BE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font\\NotoSansJP-VariableFont_wght SDF.asset",
+      "Hash": "DFEA316E61A618E81E97C03035600E48595FF9468E457994E26815CE391C2E83"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font\\NotoSansJP-VariableFont_wght SDF.asset.meta",
+      "Hash": "F257071CD793B60AE426C386DB631C5E3B70169307E7A8E7EC40EB1C9E70BBEF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font\\Noto_Sans_JP\\NotoSansJP-VariableFont_wght.ttf",
+      "Hash": "04B2AC921347B12C63BC35ADDA5722DD2B1860D900F668DC5050A44202464FA5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\LegacySandbox\\Font\\Noto_Sans_JP\\NotoSansJP-VariableFont_wght.ttf.meta",
+      "Hash": "52E12B2A372BFED9D5C0CA093CA6D4F08C8E6372436089AE2153EB1CD8277B4E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scenes\\Main.unity",
+      "Hash": "9EF5581EECACCECBE86336A87E7992D4B123DD4FB16E812374B3ACDB4CF50BA1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scenes\\Main.unity.meta",
+      "Hash": "5485E61129E3E339ED222A31439033163C11DF7CDBF3F13C20ECC8E8E9DB9E46"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scripts\\HeadTrackingFollower.cs",
+      "Hash": "CBE6F2936313A4572EE3B09A94F1B72F70A392A2D1399AEB8FDBC74F6D3F46CB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XVArenaIntegration\\Scripts\\HeadTrackingFollower.cs.meta",
+      "Hash": "1DE6527361B70178E9A053CCDC7B423DC6B33DCF640765C0BD28377F8952C656"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect.meta",
+      "Hash": "330E68C0341D1E2987EC724157970A54FF583F77DF704CD8966E531A7B8223AF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Documentation.meta",
+      "Hash": "6DBF577D3317028334D94C141D0E7BCC6782206A411A273CEA6D49844801E926"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes.meta",
+      "Hash": "730D99D9610619AF6FFCC99A28344EC7131A24BBC023BAEC0D535A962D6B82FB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin.meta",
+      "Hash": "D6D47DD0B608AD3199B222116BC286E66B2FF4752D47424BF283246F15D542B0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts.meta",
+      "Hash": "50CFA35B90131FD67BA0BA88CB4723D9E6A890F1A63F2D726A3334261DEB7BB1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Prefabs.meta",
+      "Hash": "926D7B7BEDCE9AC1A6323F0639545350DE7E3A5E4844D37F55F2A07BAF07BD1E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources.meta",
+      "Hash": "D0CFF1837CB090513D15A84EFA8094AFEFF5FD5257972820D9429EAA8B4B97C7"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Documentation\\HapticsDirect_Unity.pdf",
+      "Hash": "BD4054CB8098D46A48504FCC10B25EA592A8786117A7709E4EFE3CC5D8860174"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Documentation\\HapticsDirect_Unity.pdf.meta",
+      "Hash": "2EE484D8395316D4BCE3C2F09A94DF0767C2BE2F209EFF10EC34F19F7ABD9827"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticCollisions.unity",
+      "Hash": "DE4EF9DCB8E79A8163DC671B293A808FBFBF4C990490D2537890510BF98358CE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticCollisions.unity.meta",
+      "Hash": "7646572774EA00E6F689FFD7FA970E019862151BB390FE59A4FBE639D4DAA7EF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticMaterialBasic.unity",
+      "Hash": "9042C7D2C6DD04B6C3AC026706C06752BAC1DB71D7D32D0CBCA6E72F46C2D89B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticMaterialBasic.unity.meta",
+      "Hash": "2CE956314F134CB8A8BA684EDCF24A6E3860EDC4391D9CE4652B8064B67981BC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticMaterialCombination.unity",
+      "Hash": "9977D4485D6DFF3A5C4A19A5415768322785A35EFD91B36722D5E319805ADCE5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticMaterialCombination.unity.meta",
+      "Hash": "980BDCB4B6F24F4F7DEE1986DCA3EEF0CD04195C8DD525B5CB687CB701DA52FF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticPainting.unity",
+      "Hash": "0D93ACDDC1AF416B76004A7E8D8DA213E6E83D7450CAE1C1D2929B19FF3A88F4"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\FeaturesScenes\\HapticPainting.unity.meta",
+      "Hash": "805722498263123A338209E0EDD59595A60C27B4BA198436159380F5AA887F90"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\HapticsDirect.dll",
+      "Hash": "62829E3187B5D33E03FAC22874769DD5FCF70BD6716D465E10F2F488BAEFDD4A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\HapticsDirect.dll.meta",
+      "Hash": "1F014C6A7E8820B6F39BDC642AEE219200AC5ED6CB69B652891D609CA12EA4A8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\hd.dll",
+      "Hash": "CF6DD6ECED08D6D2B53094753750E9A606E055522391077F36CA40451980563B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\hd.dll.meta",
+      "Hash": "433E426D21B76219F29910758905ABA95DD972F58156F8DE239952FD055CC87A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\hdu.lib",
+      "Hash": "57C0311467BC907768BA0CEE285F11C6AE8A2142FB0B96FD82624D60C57D6241"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\hdu.lib.meta",
+      "Hash": "2E48CC172BD483F5F6E0251FC7F92D604B78BFE4667A5937919B94ABED117FC5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\msvcp120.dll",
+      "Hash": "3B92E964404E3F94531E7D7C4C7419561D9ECA6ACCD98DC3979C9E3596DB444C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\msvcp120.dll.meta",
+      "Hash": "C36189CC7371BA11C4DA8ADFAD826ED6E6747EE44A7BD3D886ADE009E4DD506A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\msvcr120.dll",
+      "Hash": "753AC30C30AAE62415CC225E3D057B8B6254AFE280696E0A43F1A7C3132632A6"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\msvcr120.dll.meta",
+      "Hash": "8826020486AD2EDCD28D3C0D2A4642CD089977E3F2E5AE3CF3F7CB24F994C62C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\NATIVE-RUNTIME-PORTABILITY.md",
+      "Hash": "29FB9C6C0D07C7627D8C29ACF1018ED56B88AFCBF76F1F551B37C2316DA357CD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\NATIVE-RUNTIME-PORTABILITY.md.meta",
+      "Hash": "20FFBDFE0049ED8765D41132A1DFF936F37607DE0FB6FDAC354C056BB165F524"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\PHANTOM-RUNTIME-MANIFEST.json",
+      "Hash": "EC2574C515AA92BF1B145C1B8C59A0F50E86DFE9FEF4451B04A9028353CAFC6F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\PHANTOM-RUNTIME-MANIFEST.json.meta",
+      "Hash": "7775F9ADC37D89563AC8B97242F0669FA3C1FE17F4F42757C3F93DF18091F379"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\PhantomIoLib42.dll",
+      "Hash": "B09964DB545DC9974FB461A694918D3CD8EAA9F96E8F3E7B834C56D5D739121A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\PhantomIoLib42.dll.meta",
+      "Hash": "D77E9085402175FE5A4AD94542F91E3BB05C0F5B3695BE54DDCE30AF393E2706"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\VC2013-RUNTIME-MANIFEST.json",
+      "Hash": "5944AAB49DF83F684506D9CE491D98E758208E1C5351D2A7567C0A51480BD607"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticPlugin\\VC2013-RUNTIME-MANIFEST.json.meta",
+      "Hash": "84ED97D93F39BB47687FEFF337945D904A1349EE8993F837729D02256771F118"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticCollider.cs",
+      "Hash": "B4A245BB770BB5A80B95706998B98D0B845E4D89331B6E83F7F2B7548019B871"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticCollider.cs.meta",
+      "Hash": "75916B40387AC7092832D9C74904829E66887379B94DCAC5D10810778704D970"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticEditor.cs",
+      "Hash": "C642B6C97DDA436D2107D292AABD4BACBC82366443DD0403AD2C3A7D5C01681B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticEditor.cs.meta",
+      "Hash": "C75CA9C552F8D3E1845971B46465F615C30CA7E764311A964552C5EAF16F8901"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI.meta",
+      "Hash": "AB45806D0E82FC4A60DCC705FE12C6379AB26A64F19B2CB81516B74578B5ECE8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticMaterial.cs",
+      "Hash": "23D6DA866985E8996450C4A6A0F95EEE9BABEB68C75A69A55083F0CF184A2C69"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticMaterial.cs.meta",
+      "Hash": "3300CBC8D873E857815314BFFC0420C1957650EFCCCC61DBBF719916C9F968DA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticPainter.cs",
+      "Hash": "1C2BEC51AED98A64C1978DF14DC22C6795AB41D5BB37FD78E96D96FB7BCAF91D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticPainter.cs.meta",
+      "Hash": "8142979358203AEDAD1D5553C7EEADA4A05420B1B98FAE62B39700BCAFBFA8FD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticPlugin.cs",
+      "Hash": "E917959617971D2500465BB205527ABFEC367C7946AFE989BDBEA563CE36880C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticPlugin.cs.meta",
+      "Hash": "CCD4E6F4B572A8E7AEAB8E017B9938F11FCA9D3AE3A64E1F23C82C8EF7E155AE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticSwipe.cs",
+      "Hash": "49A18F34E15BCFBC90327BA62774C8337AF826E80CD5F07A2E26702F6496353B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticSwipe.cs.meta",
+      "Hash": "97014C54BA8C399C70D08383FF2F33E868DBC4CEC519899EE47D5AC13C60B513"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HelpWindow.cs",
+      "Hash": "DA50CC1EF5CDB2DE50743C6C7C49B2B4E49E5DF553DD886AB5C605E6F8DDEEE9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HelpWindow.cs.meta",
+      "Hash": "4BB56258FF9B179A97335D9C499BC126B1F841EBBA35AA0CF704978AAEB58E2A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\SceneControl.cs",
+      "Hash": "3DCE9C109BF30FA5A30D33ECBC52CFDF4E9687E28CDC27EF92144BE6224A5C06"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\SceneControl.cs.meta",
+      "Hash": "57C49A8FCA1EA399CF0EF3BFB86B5295C2ABE99D9F2F77006885DB5EFA931455"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\VirtualHaptic.cs",
+      "Hash": "38723051BF04D3B8264C819F2DA2501DE3017572795953321B8BB68AFE91E8DB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\VirtualHaptic.cs.meta",
+      "Hash": "8026D2903B2F179F1D6954E46C31747E73FB57DC859688371EDB929D9B5AC15F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\AllAttribute.cs",
+      "Hash": "F75EBE39FBF5E4F75035683E86DD6CFCC9FCC332769A7428A4DBE0AB71ACF955"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\AllAttribute.cs.meta",
+      "Hash": "E0BF84F1D816695F044131EE7A4500BD067B6942EEE8E1F4E594F6D4249FAB96"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\DynamicAction.cs",
+      "Hash": "01926EDC3CC6575BFAAE38651A88E84AFCAF6BFC4005062919559F546B6F2863"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\DynamicAction.cs.meta",
+      "Hash": "4F2F854437EEECA6AA279E5035E412633C307728BA3B198074FF082E036555F4"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\DynamicValue.cs",
+      "Hash": "A6200BD7378CAA5D32884EF24A6E0961D807F5E0D2BC4D33820A2E35F18E0CD2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\DynamicValue.cs.meta",
+      "Hash": "D5DB1B728608509707ABFB9CCA77B84F6E8D2FF082D7F2477B0E2E6CB6060A34"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\GUI.cs",
+      "Hash": "CA7B30B071B4303F04D11CB4594A7CB7C293F1F4F6A1A3669D0BE6898AEE47C6"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\GUI.cs.meta",
+      "Hash": "6B93769BF2C2AFD33580819E88C5929C7F8071E71295D08F05868F44A002D672"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\HapticGUIAttribute.cs",
+      "Hash": "409534099C8862F4D3CBFEC36B944FAF1C6F4D90EF7BAF820F52CEDB0DD128D0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\HapticGUIAttribute.cs.meta",
+      "Hash": "DA7265DB67481AAB605149E9D0D74B507E02DE3C339614662EEF2F6E3EDA235A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\HapticGUIDrawer.cs",
+      "Hash": "659918EB04E49B8D8A949EF840279E85453804C8E5C372038293A7E4FF58F7EF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\HapticGUIDrawer.cs.meta",
+      "Hash": "0DEC85D03406C4519C56FDC3BACAE916D6CD387219F81D0499A8D8D106B73BF5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\InGroupAttribute.cs",
+      "Hash": "1A2E8BDF9E94F55949D61D7E0F98143E6E1CE4E80E91499167252E20F9ECC051"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\InGroupAttribute.cs.meta",
+      "Hash": "CF997237FF97617809B87BA599206B434874DEE0F405DF472391A079C66D2345"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Interface.cs",
+      "Hash": "2A40554133248AE5EC003C28983DC2FF22F9F8AB503289D1CA2FF5D5DC6F8C19"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Interface.cs.meta",
+      "Hash": "6F866A25535D507A6DFAEB8F5CEF13582F755B851BA6BEF3E466F7773FA77724"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\PropertyUtils.cs",
+      "Hash": "9B23EB5A5435EB4FFBB204FF26FCD96A44C5723B8AB2709ADA3BE14D88324A1A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\PropertyUtils.cs.meta",
+      "Hash": "78AFEE17C236931E8B83410BA43BB62474798671D42FD6CED49EC4CF2791492A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\RectUtils.cs",
+      "Hash": "2839473985A63CEF644F1D9703A0EBB1C920E975DEB3123BBDC7D4DE4B0AF959"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\RectUtils.cs.meta",
+      "Hash": "5909B33AB23716DE12141BC9B870E37F17F957311E8265D939DCF1FB375A31A4"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\ReflectionUtils.cs",
+      "Hash": "0BF09F5A5AA888F0FCB7F62288C646D84D8D09AD88121FA09FBB87A6D0EDD123"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\ReflectionUtils.cs.meta",
+      "Hash": "AA240723946C8DF0DB707BF47BB53F8FE11F8AF45530F047799C7EF5EE3810A8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\StackableFieldAttribute.cs",
+      "Hash": "A45278ED75B20761DF552351E62B123FBFAA82C0FF87283BEB33C2023343E01D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\StackableFieldAttribute.cs.meta",
+      "Hash": "792A8BF14F791EE343DE542322DFEB8060066C066DB00B29C4F03BE9C9C460F0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Styled2DecoratorAttribute.cs",
+      "Hash": "B04F8632F56ECD7DC4A57988B6E588B54BD95329AF9CAF84FAB9F6B4D11F0DF1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Styled2DecoratorAttribute.cs.meta",
+      "Hash": "FC8023A60A763DE6341A5E3E5152D3CD82F72FDBB315476F68078F9501FA25F3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\StyledDecoratorAttribute.cs",
+      "Hash": "F1C2CFC45815C4704E975EEA0B39A4E7FC2B0B016E4A33ED356448A8830D164D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\StyledDecoratorAttribute.cs.meta",
+      "Hash": "77C44E298D89B6FDCE891D52B5BA97A69730607ED796BA506BC093ED18C83CFE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Utils.cs",
+      "Hash": "BE03208ACEEC13A4D5E1E69D551FD6EE01A0B333FCD20A21A3A1B4F62BA371B5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Utils.cs.meta",
+      "Hash": "BCC7E5FF15B3DB886DD72E3D3FBDB9B1FF2596BA2C3DE7013B1DBDB5E1C8F74B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator.meta",
+      "Hash": "E50302F3DE328C61ED2C0738C63C383DD8A2DB7BBD7053E722E59A237C7159F3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\AssetOnlyAttribute.cs",
+      "Hash": "38AEDC5C3FF5E324E55C6072764116487164C5A82EF1B5B2DDF26712B83BF355"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\AssetOnlyAttribute.cs.meta",
+      "Hash": "87631FA09BC1AAE9DB0483CB585452CD01F532C6063377F9EAFF5204FBCED82D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\NotNullAttribute.cs",
+      "Hash": "2859C04DE0C3BDE8167081815C4F8DD98CD33B9B25F89AC0F06B50C34E4C3E35"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\NotNullAttribute.cs.meta",
+      "Hash": "820CBC69CDA43F171E6F4F74E48EAAE091FF6AC34BBB2A76679F3F1D7B9A3626"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\SceneOnlyAttribute.cs",
+      "Hash": "0C0541E2EA580C65CD32C5F4862F6D15974748F85694AB02094F901E9624999F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\SceneOnlyAttribute.cs.meta",
+      "Hash": "434DEC4B932724326BDC523320B6896C89FD098AEBE7EE9507108FDF7C423313"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateAttribute.cs",
+      "Hash": "E55CDFFC5F0A257EDD51171AC146BE2FBB8AA058A042853AC6C41FE044998115"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateAttribute.cs.meta",
+      "Hash": "658B1EBCCE5DA01B3B8E94378B1437AF59F74EFD1B0342DBE4BC409BD929168E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateObjectAttribute.cs",
+      "Hash": "8412C395D76237EE4638E1EA9A39BD99A44AB3FE64B141B4D120E5268FD5E83C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateObjectAttribute.cs.meta",
+      "Hash": "CA9D80D68263033D9A1596D94DE38E8A88A8364D4F8BF33CD6E65AB4D4A78099"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateValueAttribute.cs",
+      "Hash": "E68CB0FFA574A0E107B3408E5562257F7401A8305F10AAC202040B789061E694"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\HapticScripts\\HapticGUI\\Validator\\ValidateValueAttribute.cs.meta",
+      "Hash": "20CFF657A089D7D216E1AB704CB9216B0797AA8A48943A4D44B0DE797ABD16B5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Prefabs\\TouchActor.prefab",
+      "Hash": "AC0C65B5F41B07D041D51CD7837E826AEFEFCF0DBD139B3767F4558A6C5B6021"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Prefabs\\TouchActor.prefab.meta",
+      "Hash": "A4A85089BB2F3F2742389F9BEF082575A0A24DCEC766F44544BA57A5BAE0A4C0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Prefabs\\TouchXActor.prefab",
+      "Hash": "10E25D964FFE79DE4398164E8FE5F0F19DC731777279D141161BA1AF3DE82F2C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Prefabs\\TouchXActor.prefab.meta",
+      "Hash": "3AA8D338E107720178E2A95948CA4B251FA6980412225307C354E19947E42846"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models.meta",
+      "Hash": "1D1E828F5B3193C3F2D8143ACF238CD2F570F20571E86DC53F5EEA34EDA4C601"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Skin.meta",
+      "Hash": "0E78BBD9D966C2F1F19154FFC1A3EC029DCB80A18E30DEF0134B98BE8D966E74"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\3DS_Logo.obj",
+      "Hash": "0D61D4B4450EB3CDA0DBBB62D9AC783782A0100F2CD7337C869852007F7CD8D6"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\3DS_Logo.obj.meta",
+      "Hash": "85D87C4BFD9FD0B5C18DBA6954B2AED8413C6FC388CD0BFD370EE59C73973BD9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\3DSLogo.fbx",
+      "Hash": "72662A4C9F776F253681EE98319D72D1B41466CA3951D40D44318407F55B1492"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\3DSLogo.fbx.meta",
+      "Hash": "C6B68A3FBF62AAA6144A4B3ED39AAD936F6655741388D2BABFA1C0076E1806C0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Box.fbx",
+      "Hash": "DB083CBE693E62D04AFA9A8C8C2394682043CACFE812488563A435F0CDD19666"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Box.fbx.meta",
+      "Hash": "C682D9E28F0B90B0D7CFD7B1314ACF373CA302C19CCCCB48BD76660922936EC7"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Cylinder.fbx",
+      "Hash": "08058924F753A7ADAFB907184774101533A23AA2EC15E7EF95EEADD041071F64"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Cylinder.fbx.meta",
+      "Hash": "7BA2A8554BB5103F9E8B116ED2B212B61754D6AFD95CF3DC650EB00518108118"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\HalfCylinder.fbx",
+      "Hash": "9971318BE902A7B188FE387F9F08555BB034BDE2AD5E5C0B60860699F20146E9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\HalfCylinder.fbx.meta",
+      "Hash": "3A37F732E024651BD4036A52196D487E3EA08EC62815F9E1418C167B3022CB3D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\HalfSphere.fbx",
+      "Hash": "711489F2B265A329F73426889726E9F93A12378F7C483338AD6BD109DD475872"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\HalfSphere.fbx.meta",
+      "Hash": "AF6BC479491CB729BB0FA5FC7D84E26E1F550F6CA9728AF662F386C76A1BF437"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Icosahedron.fbx",
+      "Hash": "27D616EBBB76608658C73FE2F759A46F584876E89E8A41542CDD3BDF35E0341C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Icosahedron.fbx.meta",
+      "Hash": "BDF125063414AECE8F8907E2432F7155139A994E2D14491B65D1F35A04B6CAD9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials.meta",
+      "Hash": "A0AB693FD5C7C211A386813BC60E64A03DDC4EE1432DECFE0C14205AB75FEE50"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\PaintGround.fbx",
+      "Hash": "F272253B7E23563E4D9F00A96E973261E4697A1750DD667C7F3302B33AF54B31"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\PaintGround.fbx.meta",
+      "Hash": "BB5E9E118D0864F5E891EE7B67FB430F6AA02007D16314A889FDF4ECAF0C9890"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs.meta",
+      "Hash": "F9B30379E0C1543F326B78BEEEDD27B33AF22D6256FF07619D247E6F2D73B241"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prism.fbx",
+      "Hash": "5B056443A242AD68D07DC3D7590087230DB2098F05412E4DC1E73F1D30A7FE0D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prism.fbx.meta",
+      "Hash": "EC8C9E9075069D03B6F680F908C755F65D085F239EDB71EEB5E87273DD2F4DC3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Pyramid.fbx",
+      "Hash": "46B33EC75D5361309B4812BD2D68E0A43DF0580F0E7F1714CC4B67C1A9F7D29B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Pyramid.fbx.meta",
+      "Hash": "429CFBF57C91EAA382296C935C3496A8E12143E99333CCA681CAEAA3B7D6989C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\SimpleStylus.fbx",
+      "Hash": "B29B727C39E5A6920DF7D9C78F09F20E95044205BEE7F0004B13ACB8CCE183DE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\SimpleStylus.fbx.meta",
+      "Hash": "ABBA86EFFD03215818F408C710D519FB451BED8B841035E944109A9FFB3375AE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\StageR.fbx",
+      "Hash": "26DF78A3620A97922E151A9FECC3ED8F96335D31D351D6810BCE753EAB0B88BD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\StageR.fbx.meta",
+      "Hash": "93D790CF3667F5758E36B4D0A55E71615E9BBE460EAFC2072F30EC7A1BE575C2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures.meta",
+      "Hash": "EE0EFB22087BD14B5A9063625BE0191073E1972BBCB25D187F3BF14502B7DFF6"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Touch.fbx",
+      "Hash": "2DE0E0F601B8FB8BD2F6C8BB7A93AA77E0E8C93B5C37F48AA61E2B6F675C04AF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Touch.fbx.meta",
+      "Hash": "F28FB6520E123B5B298180C192B9A3205A11AB15D619FFAE1AEAE53E356AD5C3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\TouchX.fbx",
+      "Hash": "4A9B00503C124458493E967C5A4EDE19BB1FC6765B7C7525C8F3F3AEC984A82F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\TouchX.fbx.meta",
+      "Hash": "CC3E46C83544781DE84A3934A453025CF7E393084DC0E0295D4F30C94C82D249"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\ViscObject.fbx",
+      "Hash": "0A5F5F2016D7EE1B908352A70BF12FB8BC06C46EDC1DF97F21CF50E050D0ADDD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\ViscObject.fbx.meta",
+      "Hash": "7E33DA1ECCA56B12BBB949235DC8FE51B4AF58D09F931DEA186830791E069A79"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\BLight.mat",
+      "Hash": "73A9C71724F210B3559DE4AD38A74A381C16234FF26ECB222EE82A42F56F765F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\BLight.mat.meta",
+      "Hash": "13BE52D158ED30E685D72DB017AEDCCC4CAD72899BDF1594779E61D7901774BB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\BreakThl.mat",
+      "Hash": "810F3AF46FD88C98688DF413873D0716BC958791E5A8EC7E2DF0935585567C9D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\BreakThl.mat.meta",
+      "Hash": "6B2A4D5F018C288FC6BCB6FE45E0D38659EC7F30DF328550C1A0ABA0EFFB8068"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_1.mat",
+      "Hash": "D61489EA5A7495341743313CCFDC3F8866B33B449C573AC93FB7E278F225509F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_1.mat.meta",
+      "Hash": "7CE22EDF9C78A3C95F0DC9ECFC19116ABDBA0FADE14C3028DFA7C620D0882D33"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_2.mat",
+      "Hash": "4F247C2493BDCC09D52FD24562F86B9B43DDAB382C63F9659D276DE860C0F4CA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_2.mat.meta",
+      "Hash": "3C2B887FBF06FC0043FA19098CB7C242F52CF3AB400AB6C667A823AEF0EC91BB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_3.mat",
+      "Hash": "32428DBE98D9D6CFB07FDFEDEBA6DBF14F3820583FD2EB09C1AA4FA9CC0F7AFB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_3.mat.meta",
+      "Hash": "CB52AEF787FBF162FCF0DFCF41A4B363A3140C4E132929503ACF9641B7896629"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_4.mat",
+      "Hash": "FBA5AD3A07CEA8B6BF7CADBCDE93FB671F192FF24A33C771D97A9BC82D551237"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\ConstantF_4.mat.meta",
+      "Hash": "0290A0CA4C0CB0B7AF44295B61EA55573F50451184C851ADE24FAE5E8BADC65F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Default_Material.mat",
+      "Hash": "4B81A276CAA9E8210611EB62A85989909EDB520F88EDA9BE5290BC38FB8F30F0"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Default_Material.mat.meta",
+      "Hash": "4051F8C75C8C776EBED7539B9B04E3A12E306FB7D5C2B91419E3C4E8AD0DC67E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Floor.mat",
+      "Hash": "0D2E39E17E2EDE86369EE7FA4F45D2B2167894976934E1403EF43BDD1D41A014"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Floor.mat.meta",
+      "Hash": "FA3D31303F5F74842BDEB93CBF698891A8B9A98114C0BD6C5D3C9C6BCE12A7A8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_1.mat",
+      "Hash": "9C1C3A0E9FFEDBAECC58039C64809A73A90484A7E841085DADAB17084C07505B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_1.mat.meta",
+      "Hash": "E0A80195DB984CFFC4C8ABAA581814B9CF8A2F2E1318C25950EE5AA13FCAFEA9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_2.mat",
+      "Hash": "0C369C1059D686B357B45CF6EEDF36A8F6E7C63022C38E2E8867A1A4E8106AB3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_2.mat.meta",
+      "Hash": "F98B47C60F7170BB3B3808EDCD5A1EE468A8807C0AD9D20AAB77522585EF9B8B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_3.mat",
+      "Hash": "7FF318CE6698EEFD1C0AB345FD8B6E686A6DAB254E8DB5C1F0117248B49DAA6D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_3.mat.meta",
+      "Hash": "6DDF7FC6DC91BCD7F881DEB9C774B848655262C019F2D3AA80775E8B3EE70B8B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_4.mat",
+      "Hash": "418421000EBA8CE9CEEDEF04A11DE2AEAEC4354D429DDA424C71E9D3C9ED3196"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Friction_4.mat.meta",
+      "Hash": "6AD717CBCD923DDFBBC3C276980D5A185CFC81B86CFA02B1D932FC0841FB6CE2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Light.mat",
+      "Hash": "85740C2CDEBB690DFED4B6E129BD445B361C374E2476AF008C3B1562BE1F62E8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Light.mat.meta",
+      "Hash": "BDF3EAA1DC6A8981C0ABAD33D197CC1098B7E73FB18CD872415F44599C93ACDE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Logo.mat",
+      "Hash": "565316DCA3FEA4F7A58C4F7025B8E3B5BDB59548072327412CDE787D5F9827C2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Logo.mat.meta",
+      "Hash": "32D1130150BF8B1891D433C28B93D05F32E1E0BFAD197239A9125E4ADF039C72"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\LogoMaterial.mat",
+      "Hash": "10CB0F6F17E6AF83883F0C58A649DB4192A93E6AAD9CE2A91747496EA945B834"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\LogoMaterial.mat.meta",
+      "Hash": "78B3D6AB862AD89FFD883B9DB2FD97E99D23F2D1EB78F09F68183918EC72FE3F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_1.mat",
+      "Hash": "1DFFF256E1A02BD73C74CB882DD4EEF2B8FCD427F2780A28502D2A7FAB6F43B5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_1.mat.meta",
+      "Hash": "4B28690D8C1B02E34A4E4F8EF5D6EF01286C43884A38E36FE00DFB6C638986DC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_2.mat",
+      "Hash": "5158E2ED720CFDCBB24B9EA3B993DB6E4B42EDA45CD8CB49416FCE31B541275D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_2.mat.meta",
+      "Hash": "A0267DEA0C6D4E3930D5CD433BF434FEB7DED65F5CE77263BFE10ED25C688227"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_3.mat",
+      "Hash": "F78BD1AC0265D2E3F48B90B17AAB1CC339765E2049ADAC96269D00FC12376248"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_3.mat.meta",
+      "Hash": "236A697E52139359E6E31963BD20F0A01D2063E0AD94520E805CFCF967340C4A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_4.mat",
+      "Hash": "984CA5C4ABB8BA59AD5DACFE5B9B6471956F330B71C8040A74B7FE7FD1179D82"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Mass_4.mat.meta",
+      "Hash": "F427DC5A43947AE594536148D119EAD34A3386596AE1E6A731CF30F3B82B2D4B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatBRX.mat",
+      "Hash": "35022C9C4D00A53FF12D1D0E8E401B072FEA0EC05765EA823A3796FED0785A5C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatBRX.mat.meta",
+      "Hash": "730FB34EEEDDB52D9AC12887A3B89D7F653EC60F9C82F72EDF3C587CD57371E7"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatDark.mat",
+      "Hash": "DFBCBE19B1CFF46EBEE3A387FBA6A655E24BC81B90FF1B42E9F83C4EB7D2876D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatDark.mat.meta",
+      "Hash": "A92786520E83EFF35A06AB21F1C3B88C9A2B4CE2755BB8605A543A936DD7E590"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatDarkX.mat",
+      "Hash": "B1180DF248E781B181FC3671535F8A38745FDDC6DDB4BAAAEFA78D991D99C1B5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatDarkX.mat.meta",
+      "Hash": "7A879F3D31A8CE0EB048DBD46D8BCBB3EF1016427A77B38C7370638A9FB68417"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Material.001.mat",
+      "Hash": "823835E2803F7CB5D1D2AC70123B31CBFAEBE4BD4D0C5D1E189A90A7B3632FB5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Material.001.mat.meta",
+      "Hash": "DE6B73401F15623D64E8B9E666CB4947D3A41B4F77A0E50AC92308353FD730FF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage.mat",
+      "Hash": "3A813429181F7C73C8FDDA6DC2CF5DC7B6906D8FFB3D87B870258907D9674B11"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage.mat.meta",
+      "Hash": "C36E7331724EE559F9CE40519B65FE679F9379F1AFF48C9B0584DB4D5C131750"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage1.mat",
+      "Hash": "E4BFBFBBD1B09D735D57EA62A62F5F10A8BE2B891F73C0E8C534BF2F641EE703"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage1.mat.meta",
+      "Hash": "7478AE5B771B98851D96CE4BC8A897E8E15CE68F46BD87A954FEBF46BE691D99"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage2.mat",
+      "Hash": "A06319D14C48CD4199FE493F8B6F2E38350D75F12DA8E29F01BEF6410032F032"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStage2.mat.meta",
+      "Hash": "FEF26A03244041EE9EDDACD5892104699A805CEFB673C96D740844F717E304B3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStylus.mat",
+      "Hash": "FC9E6959AC2B60D8B05D79785EE079B95063E41CFEF935FCC9AF24A7A74E00BB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MaterialStylus.mat.meta",
+      "Hash": "BB9171ED557E7E1B5D07480D3F5E4F57517AE48508FE49C84C17C67DDE9FD412"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatInk.mat",
+      "Hash": "F7B6C30AACD9A9ABED25D0A3CC9D0F0C95DEA7E9428C59CA87F4194A7C7B7D66"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatInk.mat.meta",
+      "Hash": "6FD0C1A780C576A37D76DB8DD79C846D1BBF908251458083C233AFBCB0FACC3A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatLight.mat",
+      "Hash": "8A712FB598A2329D4027DEA752C9A956A92ECE5CFA8C6F15DFBEAD3CCDCC553F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatLight.mat.meta",
+      "Hash": "D07A1A6DF21D3840607DDE6D08DAA1352E5720C6CDB88C1992251ADE1440BDF5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatText.mat",
+      "Hash": "F158435D949FC30D74A57652C2B02E4D54E5DB2D4EAB6A1C624BB26741DF45A1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatText.mat.meta",
+      "Hash": "059503E33DABB5791A971479E6411DCDDCC64B247AC9ED983751F121B9CE97A8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatTextX.mat",
+      "Hash": "B14C0962664F69AF51E3F79C54E2817D3F1C97AB3C11ED32B1AE9E907A133F35"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\MatTextX.mat.meta",
+      "Hash": "BD1BFD15EF1F3287DC0CDD9E79C5EC10661051E0A6852F58627AF59CE7179125"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Painting 1.mat",
+      "Hash": "A1198BCAA23884EAB483ADF789238CFF5B25197A6CE59859DF020850F7B88392"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Painting 1.mat.meta",
+      "Hash": "52FC7CA8C8CB3D58ED85EF3EEF2AAD93059ACF814B8F8F8819DF92F7F1E34220"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Painting.mat",
+      "Hash": "157BE6A8B2F1A2F7F6BE29234F88BE880D784B6092F164630ACF488BF5E81018"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Painting.mat.meta",
+      "Hash": "F0AF6FDD8DFFBB4EEE4D39DDC50B3081437567DCBF877D91FC053ADE8AC3D9EC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\PopThrough.mat",
+      "Hash": "BC7356F435B16045DE40D93BE8F385164A0CF4742C67C5A50F87028785440C2C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\PopThrough.mat.meta",
+      "Hash": "6A9C4BE93616F9168A24DFBB7CEF89DC4E960AC4C2BF2A31134E1874E64CFD1A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Rubberl.mat",
+      "Hash": "8675CBFDE50335457D5B012036701F3FCEC0BDD9FD32939033DEC1822AD2ED45"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Rubberl.mat.meta",
+      "Hash": "0529F413A321F5AF664CEAD1B5442C3AFADFFD8FC86A0CFC6ED7FF92C44FD374"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_1.mat",
+      "Hash": "E9BD59600AA82F97B3A5F303839A6E0276EE99A4D408869978F2DFB024023FBA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_1.mat.meta",
+      "Hash": "D66A180E8C8F7C8C118226B508E6417FA43730DD6AE869EEAF5B3A50464F37D9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_2.mat",
+      "Hash": "F51CEF86CB76F1DDE34CAA7D5FE2FF4A9E2492D3AD9F8EE99C91733864DF9F0E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_2.mat.meta",
+      "Hash": "4DA0EE26CB7B061BC713EA4926F7DF31F1AA9BBB1EF91FAA36D0612383F2B514"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_3.mat",
+      "Hash": "657E971F463D19BAE4BB2F5686B41B1B2B84E3FACC1AC67B5A8473B6D6F5CB0B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_3.mat.meta",
+      "Hash": "CD4F6AFA2D787E4FBFCE5EB2A37A026C846BD65D6F1699C5A83A3138DF612BBD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_4.mat",
+      "Hash": "C47FD145364A2B201B9E86F7B6D55D505A7105E5C39C4B61A36B0F232348E7DC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Spring_4.mat.meta",
+      "Hash": "E8434D8D7D00D54B18C1D81052AF58DFCEB0A200D16289551E2D61EF68189AFD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat1 1.mat",
+      "Hash": "EBA415875B04FAA7F278B0FCADC43A744C90C7CAC555DE13BD1AF23CC0489F8C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat1 1.mat.meta",
+      "Hash": "B2DE85F262400C9157FB42C30BE74FCD3F38A6F9D1942BF17C50E972970ADFDC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat2 1.mat",
+      "Hash": "B16AA27E34527D49A8A1AC14CED82315CF7F72621A13D606BD61F0958DB4BC5C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat2 1.mat.meta",
+      "Hash": "6C54BAA62754ADCA5AF3865611D53783D96B1753DBD0B639705AF1F9414A07A1"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat3 1.mat",
+      "Hash": "B70D3AB555591B5BD22281D54E17B34CC6CF1F64A670278C40773EBE29075EDF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat3 1.mat.meta",
+      "Hash": "490D7441855E4EB2A838D7DFE1C4DB65F2EA3789932551DCB2ABADD88C6E298A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat4.mat",
+      "Hash": "4B55AF59B5C2174FB3CE4BB658545359F67C61BCB2C292195F19BDABD650E934"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Stiffness_Mat4.mat.meta",
+      "Hash": "ED5A364A375B0F8B576258CDB4F4B9275F69E7DD8A0AC60AFFA23A62EC5BB957"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Top.mat",
+      "Hash": "A847D9B05F966C2031AB79CE90BD170708DD4AAAF1B3DCA5FCC93A8B0BB3288C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Top.mat.meta",
+      "Hash": "2D7809F46D3BD2C9050E9E2D8C82BDA80C35958E01C1B3809A0EB2D238A36D5D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_1.mat",
+      "Hash": "7ABDC527CF7E3C44DAE791BFE7B50AD24799E29BFAAA674EC760DBDC30072BAE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_1.mat.meta",
+      "Hash": "E2A36D4FC590DDC9D436CB9FCF995A9AAEDB02562A276D90ED88C1B742A0037A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_2.mat",
+      "Hash": "D6DEE148AA032A7047349E2FE00DE5EBA91ED2A46A4110ACAE5F778CDC5CF9AB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_2.mat.meta",
+      "Hash": "F20B988A40B81BFBBEFEA385095B2CA6A051AE57EC266C9F34E59BA28EAE8B26"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_3.mat",
+      "Hash": "3651F55DCB91DBBFCC39AB368BA573A089B1F7887BB4649600A895881CB8AE4B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_3.mat.meta",
+      "Hash": "9C62D476165772A022956E893D8A774ED8C139DF35F3E67A47101CD460A41B38"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_4.mat",
+      "Hash": "DA625BE02F13F12EA5601EE386B4699FE1A903FC1196927C77C4270BE8CAEE2A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Materials\\Viscosity_4.mat.meta",
+      "Hash": "BC2CA95F23B4D5395207D66A218FF30E05F65C09C234B7C0257E9A62CC80FD9F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant 1.prefab",
+      "Hash": "8C8045A47871FB915AB5F3E0BC2AAAFF3928D3768A8788FF2023E051D1B42BE3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant 1.prefab.meta",
+      "Hash": "279F0CB0A48319F0E84441FC05B3595B26A677591C6310D07B3576565469E5FD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant 2.prefab",
+      "Hash": "CC9A57161291EA38179DF4AF93AC50374FD7C7F4438EDC5AF95EC8AA7AB1B488"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant 2.prefab.meta",
+      "Hash": "C62541F34654D6321C8B76754B9DDC62AB9926DE2C1D98404ADFBCFFA83A53D6"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant.prefab",
+      "Hash": "A2B97911719C8D2C577F98A1A635A48D021D93FDDF7FB0A8A33A53294FB7A7A4"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box Variant.prefab.meta",
+      "Hash": "8E9FA2A29346BCEFE8D6239602319967A8B536FB382AC735231FA79136B4C2AF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box_1 Variant.prefab",
+      "Hash": "DB005ECF03D1DB415E517BC4D3597F69DE20FFCF61E5B05A5B6D1DEACFB8A13B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box_1 Variant.prefab.meta",
+      "Hash": "C80A5A05B87D74154E03BFD065B29C895E77B67614DAED6762B99768A19F47B2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box_2 Variant.prefab",
+      "Hash": "68BAB5C724F2BD477E3513B7E39B04DE772DE110D5BCE7FFFED3E3B43342C429"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Box_2 Variant.prefab.meta",
+      "Hash": "E1979C0A9673131EA70389068B05AAC2394A3070B4156D11D92108D2A8CD6792"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Cylinder Variant.prefab",
+      "Hash": "17D1D1B1E56B616B65AB3660B376301515F728FDFD63C1B26AE804540A93F1B2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Cylinder Variant.prefab.meta",
+      "Hash": "8EDCB70F3BB82735940B942A8E7023E551C55859F363A3D2D28531873C853146"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Icosahedron Variant.prefab",
+      "Hash": "A7C7EF971A546EAF949B51CB9CA84CB2BFB92FCC66F8C8C0CBEE5ED0E6AAAF3F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Icosahedron Variant.prefab.meta",
+      "Hash": "FFA2EEBADF7124B9CFEB9C0E6A4F59A67E1F6823AB0B7EE0CBB39B774C190EE2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Stage.prefab",
+      "Hash": "2C9E5518241852447A64E9E692C5007DF63E87C579A158DDC9717516F9F238A5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\Stage.prefab.meta",
+      "Hash": "1D8CE2AE6D04A0292C9462978EFBD876A07BB59F889D597BC1E4FBCAB3C0B80F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject Variant.prefab",
+      "Hash": "9BE62B9E487D8C10B36733FB95768C35B088D3A61D7E5742D5CFA25C66A1A41F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject Variant.prefab.meta",
+      "Hash": "D86E846B254BB285BC8BB7020C3479359ED44E0BEB02CF5D98FA2948FF65A899"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject_1 Variant.prefab",
+      "Hash": "8DA399CC9EE1A71706365D3587046CC42926A3BCA74232CE039812CD7197867A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject_1 Variant.prefab.meta",
+      "Hash": "327BB944917C2C829F5F59B322D6EEFA9D84C677016AB532D1DA954DA8AF08E9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject_2 Variant.prefab",
+      "Hash": "E20C663767F728F35FAB273BE94489736EB96664350DDC1B53F85C579766DA28"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Prefabs\\ViscObject_2 Variant.prefab.meta",
+      "Hash": "EB8952D198299700583113AEF04D571209509840AF44E41A3E20F9D269E31420"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\blackground.png",
+      "Hash": "5DE285BE3E01A5ACBE9C5451F4C1FC1C55709220FCA08E745A699E0B1C6DC21F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\blackground.png.meta",
+      "Hash": "81673387206AF0C564CE92EEE50C4345C2844E77A1883A442B6B5F88B74D72B2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\paint.png",
+      "Hash": "1833931BD2395677AAC5BFADD9CA32422F81934406AC67D42BC63718E35FE547"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\paint.png.meta",
+      "Hash": "12AC832973E6714121971551354F05EBD4CA483B03E59F8B5D8BD51DB00785F9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\paint2.png",
+      "Hash": "1833931BD2395677AAC5BFADD9CA32422F81934406AC67D42BC63718E35FE547"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Models\\Textures\\paint2.png.meta",
+      "Hash": "720EFE512E1DB2A54878DA45705662880C0A3C7B3D236696AA027EF4C974C274"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Skin\\CustomGUI.guiskin",
+      "Hash": "9FEB322094709EAC5851E8D85EFBDECECD8CBFF346BA7B4BD16B6840861074E9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\3DSystems\\HapticsDirect\\Resources\\Skin\\CustomGUI.guiskin.meta",
+      "Hash": "F34EEBAC6210CC87D850B7087317276453A4115BE68B82D10F9A6D7DBC76AAB8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Editor.meta",
+      "Hash": "FC647A0C9DAFA71F9D10C6CC9523A8BBE658FCCA9A887A923CB26EA620D6677A"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Models.meta",
+      "Hash": "51787A66DFB56A6801C12604EF34DE1A2987CC8017575AC47E299835F3D857BA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs.meta",
+      "Hash": "5A150A5E482E1482603C5255528A4A578A54D333811660E2B1D7C45F9E382B2E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts.meta",
+      "Hash": "AE389DC11A927BC19713DBC6862D785F4046B83DA82E42637E784D56DBDD19DE"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Editor\\ExitApplicationManagerEditor.cs",
+      "Hash": "9A929D9B4964D18E7941728F3DB3F5D5FBED734018EA4B64CE81F87EA7E8EE39"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Editor\\ExitApplicationManagerEditor.cs.meta",
+      "Hash": "4EA51DC47B7CE038AB6D0DA57EC38A5A98605E90079CF84F725C149F1C654927"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Editor\\TargetManagerEditor.cs",
+      "Hash": "6BF1E6833E6ED136B339AF0314957C82C53329B18EF43CF65849A674F7BBCB6D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Editor\\TargetManagerEditor.cs.meta",
+      "Hash": "387E550C6787C983C19055316928B511B5D0943815864462917273508AA613A3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Models\\TargetGizmo.fbx",
+      "Hash": "2D219A1D940863BBD4D80D2E15352BA31EF9024CCBABEECFFDAFD73B8054A05E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Models\\TargetGizmo.fbx.meta",
+      "Hash": "CE111A78CB2E9CE3DCDB73B0E2CF0369D8A0D6C3C7BF94CD7B5CD76634A3A1A7"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\ExitApplicationManager.prefab",
+      "Hash": "A81554B70F74513E9DCBC17E7AC530FD85F9AC015A1E742C6F124C487982265C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\ExitApplicationManager.prefab.meta",
+      "Hash": "A5845C6B0D9C63ADEE0224229736B738F2DDCD365257DF2E738D889AEABB0D58"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetGizmo.prefab",
+      "Hash": "5CC60B299A086130CF651AD937173B17B03F0BEA762A5BB3B2E3B9369582ABA4"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetGizmo.prefab.meta",
+      "Hash": "35551FD99BE7537330C9C18200FD6C2B716640DB19342E9CA99AF2820B09D4CB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetManager.prefab",
+      "Hash": "043107C35E35F666CF7ADB4A0049BDAFD2D208A5A559329DA6899753C03F9F5E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetManager.prefab.meta",
+      "Hash": "8B69C477CCAE6274DBB5DC034FBD2305BE66CF9281A98FD971451F0A1CAC9E5E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetText.prefab",
+      "Hash": "1120307C031ED8AFC5993BE7C3965581957740776518CF7B52E78528514D2505"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Prefabs\\TargetText.prefab.meta",
+      "Hash": "6B4606DD9BE82568BD1167B0B42C26F49A5C4C98AD20381AD94E6C8C49DC3ECF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\ExitApplicationManager.cs",
+      "Hash": "CD8C805FCF5E2CFDA67A2CB3D2E312E3B33BC9697C08D7C013F44FD0DA7B4620"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\ExitApplicationManager.cs.meta",
+      "Hash": "31D754D950BDA8361EBD31849800F7D4DD3C8AF8376A5E3CB0E4360B02A38AEB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\ResetPosition.cs",
+      "Hash": "C112B669198819430A6AEFE94AD0AADD171D47891CA98160F46D0E9D832F957C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\ResetPosition.cs.meta",
+      "Hash": "6B17BCBECC68B08A9AE88D6EDEB0BD8A3DDFD2D459A01800D32B85FE2A1DAD7D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\TargetManager.cs",
+      "Hash": "7AF65245EF762BC282DDAD40021E1AD54456F13C4894EEE14AD9FE71C2F331F9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\TargetManager.cs.meta",
+      "Hash": "3D73123C4F00528973C051E9E2F475435D60A96CC89C1C2ED9D33F2C3C7A2222"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\VarjoMarkerTrackingFeature.cs",
+      "Hash": "08EC05C35049AD084C9831E6A4C68A5116B9EA72018BE9EC422452BE5E12AF35"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\MREAL XR Plugin for Unity\\Scripts\\VarjoMarkerTrackingFeature.cs.meta",
+      "Hash": "2D797C98ECB28F109E4C46202A1F947524BDED49ED624A8FCFF4089B217D2668"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Loaders.meta",
+      "Hash": "57D7E8AD41AA36CE49FBB6C4DAF81CD3C26DC8E69601BAA3DE677D1C8B727506"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Settings.meta",
+      "Hash": "C009AB56AC667213C4267028A729AF3D21CDC3C256F4E842CEF5C25EEA86B286"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\XRGeneralSettingsPerBuildTarget.asset",
+      "Hash": "48E582005AAAA624183C9E34AF9C52005F77953B380376012D8C7F2A6CF4BEE3"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\XRGeneralSettingsPerBuildTarget.asset.meta",
+      "Hash": "1B29C2A98BB241130BAE16BBAE25873B4627576917D0776C481E153952F2B4C9"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Loaders\\OpenXRLoader.asset",
+      "Hash": "6489CD5500C64A356888E57846A3B8580B288E18B5BBE7472BC13A10405D7915"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Loaders\\OpenXRLoader.asset.meta",
+      "Hash": "195326193C65A702EA13EF222297ACF2C3B251E006F0A8B4985EBB7844B7AB8C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Settings\\OpenXR Package Settings.asset",
+      "Hash": "86A0FC3887F80FB55C80F2797CE9F688375BFD0958EDAB3500C70D6AAAB25362"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XR\\Settings\\OpenXR Package Settings.asset.meta",
+      "Hash": "6010D5BD03C2213CC3D95AD25DEFBA1BEA86695820E09217975624D3A30946FB"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings.meta",
+      "Hash": "0167D307B58782E887254B40753CFAFC2E157AB3E1CAE1C696C3E55DDEFDAE5B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\Resources.meta",
+      "Hash": "A6FAF9543B49831D40FFD301211BA6C703E9D1A8581E1864EAF4A7BDA3377F74"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\XRInteractionEditorSettings.asset",
+      "Hash": "F5DAEF71A162D4683EB4F08CB94DC8554E1875CC315A8E96E4CE7506D8801DD8"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\XRInteractionEditorSettings.asset.meta",
+      "Hash": "56126B11971A5C54F3A4E91208634F251D5AC0DDDEFFDCE04F6DB2EEFA87358D"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\Resources\\InteractionLayerSettings.asset",
+      "Hash": "BA55C52C77640F3DECC51C917C5ED0269C7019BBC865F03185F75AC303A19924"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\Resources\\InteractionLayerSettings.asset.meta",
+      "Hash": "F99736183EB6DFAECD5BEA5D8F507269D3A031B4E720991F6DCC3DA0026C7B73"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\Resources\\XRDeviceSimulatorSettings.asset",
+      "Hash": "DC4750CD727E8F921D3E5FBC822448B7F33E2911041FC4ADF68769CD3CAB2E16"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Assets\\XRI\\Settings\\Resources\\XRDeviceSimulatorSettings.asset.meta",
+      "Hash": "64E62A817D20AD821CECF5CBC66E674BE63A6787E4EC9BC62913BE93B2F22CFC"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Packages\\manifest.json",
+      "Hash": "388C05415DAD7040C8060A815F4D7BD3FC0B00657F52821BFD4506C083847526"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\Packages\\packages-lock.json",
+      "Hash": "58A6BBF410E4BE311E460422CE6DDB08D885131035923BE59CCD575BAE7F510C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\AudioManager.asset",
+      "Hash": "AEEDEB3243F07B61DBBE854AA08B5EF6F0B5274DD9852AD9F6129DDE3E105A31"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\BurstAotSettings_StandaloneWindows.json",
+      "Hash": "B3D6E4D6E12D6223464ED1752E35A5F4E2E37A7396A9A49AEC7F9F7D0C5A4870"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\ClusterInputManager.asset",
+      "Hash": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\CommonBurstAotSettings.json",
+      "Hash": "0831B2BC3DDC23D7D49336FA2E2675AC2BADBCC194ACD29F6382641D2701E814"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\DynamicsManager.asset",
+      "Hash": "9ADD89FD776DD030B703F2D0F4E2C8B903DAB1C100E6F3D971465A21BB03C34F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\EditorBuildSettings.asset",
+      "Hash": "5EB1E80F374787D0383137A2E544076A534AC9FB494F021E3B62350E55F3A531"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\EditorSettings.asset",
+      "Hash": "2F29D5142F8E94397FECB22A5C70514CC4022D2FBE7FFEC743167D25701FC1FF"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\GraphicsSettings.asset",
+      "Hash": "4BF7509B37ACFE3A283D10540465449851BDAF3EB561C1B6F9E7A523A6977660"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\InputManager.asset",
+      "Hash": "7A1BB836A1008D26D0860D143E9D9DF7CA41731D30A72901B518063819C62DF2"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\MemorySettings.asset",
+      "Hash": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\MultiplayerManager.asset",
+      "Hash": "CE4075D7A7DD8AC7FFE55DE2427692C63F90DAE398208BD80CEC0F27CBE09F4B"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\NavMeshAreas.asset",
+      "Hash": "80106CFA7E6181A1928B142C075F3E510D527441E3D79BC83590E4AC91E7CD66"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\PackageManagerSettings.asset",
+      "Hash": "A7DABBA589ABE7FC2B45BD3D3FBA3FE9BE97043492703F716DA2D9131C13A807"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\Physics2DSettings.asset",
+      "Hash": "E3CBDBF0BE15244B7B67D2F07BDB8E8981911C11A8C7FE8035F5261272FEC658"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\PresetManager.asset",
+      "Hash": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\ProjectSettings.asset",
+      "Hash": "42AC69E55A602DD53CDDAE6F54F88AC0B0F300E5590C00AA47C077CB5078ABCA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\ProjectVersion.txt",
+      "Hash": "3A627DD4538B9865C66A7CD4C60F3D25CE8B3CA93FF1286416CAE0E29F143146"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\QualitySettings.asset",
+      "Hash": "4C8A55DC9D5DC3AAFA8946E928A6622161049B1901F36EA54EEFB508382F1494"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\SceneTemplateSettings.json",
+      "Hash": "A8B8A925BE94E9C40130FB34FE76B319FC9F000C32DEE43C7602C4A09D81AD18"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\ShaderGraphSettings.asset",
+      "Hash": "35066453477EDAE529D51DF25D357F9CC207955CC740129EBA635AA77B41CFFD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\TagManager.asset",
+      "Hash": "E512A65E166439E4CD9BF23079BB4F89D20D73DDF3275B917416404A80318CAA"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\TimeManager.asset",
+      "Hash": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\UnityConnectSettings.asset",
+      "Hash": "D6034ACBEF6C9E3179866486C31EAB81FCBE5E7ED350CE71E0FA2B1449B77109"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\URPProjectSettings.asset",
+      "Hash": "C317FE22B9488785C0611F0642429922E5D324430D929BFFB41648130F30C218"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\VersionControlSettings.asset",
+      "Hash": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\VFXManager.asset",
+      "Hash": "F066C6483919961332415EE64204F74FE52F38C02E82892EB02B7A5B2E381F0E"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\XRPackageSettings.asset",
+      "Hash": "4CBC8F79D73D844F75EBE7C4D9DEAD01E72BD68E8ED901E926C7E58DD41D56E5"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\ProjectSettings\\XRSettings.asset",
+      "Hash": "EDD2BEB4A2E388312B4B7DA241AA51070434005D82C59363F1237DD2E567585F"
+    },
+    {
+      "Path": "C:\\MRTest\\Sample6\\README\\Reports\\2026-11-16_import\\README_Sample6_JP.md.meta",
+      "Hash": "68F9C93D6150E1D799CB170EBE8523E140537F4631DF52F797F13C969B05D1E4"
+    }
+  ]
+}

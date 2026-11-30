@@ -1,0 +1,10 @@
+Begin MonoManager ReloadAssembly
+	BeginReloadAssembly (814ms)
+PASS: 89 assertions (timing, scoring, paths, lifecycle, CSV).
+Begin MonoManager ReloadAssembly
+	BeginReloadAssembly (581ms)
+[XR] [8560] [16:09:31.232][Error  ] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE
+[Subsystems] Failed to initialize subsystem OpenXR Display [error: 1]
+[XR] [8560] [16:09:31.234][Info   ] [FAILURE] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE (1x)
+Play checks started. Do not operate the game during the check. Report: C:\MRTest\Sample6\README\Reports\2026-11-17_161003_096_play
+Play checks PASS: C:\MRTest\Sample6\README\Reports\2026-11-17_161003_096_play

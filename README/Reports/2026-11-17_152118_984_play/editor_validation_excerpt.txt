@@ -1,0 +1,8 @@
+PASS: 105 assertions (timing, scoring, paths, lifecycle, CSV).
+Error [GENERAL | xrCreateInstance | OpenXR-Loader] : LoaderInstance::CreateInstance chained CreateInstance call failed
+Error [GENERAL | xrCreateInstance | OpenXR-Loader] : xrCreateInstance failed
+[XR] [8560] [15:21:00.831][Error  ] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE
+[Subsystems] Failed to initialize subsystem OpenXR Display [error: 1]
+[XR] [8560] [15:21:00.833][Info   ] [FAILURE] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE (1x)
+Play checks started. Do not operate the game during the check. Report: C:\MRTest\Sample6\README\Reports\2026-11-17_152118_984_play
+Play checks PASS: C:\MRTest\Sample6\README\Reports\2026-11-17_152118_984_play

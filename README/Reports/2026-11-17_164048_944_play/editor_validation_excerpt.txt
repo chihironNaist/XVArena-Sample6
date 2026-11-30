@@ -1,0 +1,18 @@
+Assets\3DSystems\HapticsDirect\HapticScripts\HapticGUI\HapticGUIDrawer.cs(94,30): warning CS0672: Member 'HapticGUIDrawer.CanCacheInspectorGUI(SerializedProperty)' overrides obsolete member 'PropertyDrawer.CanCacheInspectorGUI(SerializedProperty)'. Add the Obsolete attribute to 'HapticGUIDrawer.CanCacheInspectorGUI(SerializedProperty)'.
+Assets\3DSystems\HapticsDirect\HapticScripts\HapticCollider.cs(66,50): warning CS0618: 'Object.FindObjectsOfType(Type)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID, but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\3DSystems\HapticsDirect\HapticScripts\HapticMaterial.cs(149,50): warning CS0618: 'Object.FindObjectsOfType(Type)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID, but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\3DSystems\HapticsDirect\HapticScripts\HapticMaterial.cs(168,46): warning CS0618: 'Object.FindObjectsOfType(Type)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID, but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\3DSystems\HapticsDirect\HapticScripts\HapticPlugin.cs(131,18): warning CS0414: The field 'HapticPlugin.enablef' is assigned but its value is never used
+PASS: 124 assertions (cross, center, charge, immunity, penalty, overlap, paths, reset, CSV).
+[XR] [8560] [16:33:59.377][Error  ] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE
+[XR] [8560] [16:33:59.379][Info   ] [FAILURE] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE (1x)
+Cross Play checks started; do not operate the game. Report: C:\MRTest\Sample6\README\Reports\2026-11-17_163515_211_play
+Cross Play checks PASS: C:\MRTest\Sample6\README\Reports\2026-11-17_163515_211_play
+[XR] [8560] [16:38:01.165][Error  ] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE
+[XR] [8560] [16:38:01.167][Info   ] [FAILURE] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE (1x)
+Cross Play checks started; do not operate the game. Report: C:\MRTest\Sample6\README\Reports\2026-11-17_163837_560_play
+Cross Play checks PASS: C:\MRTest\Sample6\README\Reports\2026-11-17_163837_560_play
+[XR] [8560] [16:40:13.880][Error  ] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE
+[XR] [8560] [16:40:13.882][Info   ] [FAILURE] xrCreateInstance: XR_ERROR_RUNTIME_FAILURE (1x)
+Cross Play checks started; do not operate the game. Report: C:\MRTest\Sample6\README\Reports\2026-11-17_164048_944_play
+Cross Play checks PASS: C:\MRTest\Sample6\README\Reports\2026-11-17_164048_944_play

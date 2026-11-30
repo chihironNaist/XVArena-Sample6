@@ -1,0 +1,7 @@
+{
+  "name": "XVArena.Editor",
+  "rootNamespace": "XVArena.Editor",
+  "references": ["XVArena.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

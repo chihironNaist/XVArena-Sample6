@@ -1,0 +1,259 @@
+{
+  "protected_files_unchanged": 1129,
+  "moved_or_edited": [
+    {
+      "before": "Assets/HeadTrackingFollower.cs",
+      "after": "Assets/XVArenaIntegration/Scripts/HeadTrackingFollower.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/HeadTrackingFollower.cs.meta",
+      "after": "Assets/XVArenaIntegration/Scripts/HeadTrackingFollower.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/Editor/MrealHapticEditorFix.cs",
+      "after": "Assets/XVArenaIntegration/Editor/MrealHapticEditorFix.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/Editor/MrealHapticEditorFix.cs.meta",
+      "after": "Assets/XVArenaIntegration/Editor/MrealHapticEditorFix.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/ActionVerifier.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/ActionVerifier.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/ActionVerifier.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/ActionVerifier.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/AIRStateSender.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/AIRStateSender.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/AIRStateSender.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/AIRStateSender.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Capsule.prefab",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Capsule.prefab",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Capsule.prefab.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Capsule.prefab.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/CoreContents.prefab",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/CoreContents.prefab",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/CoreContents.prefab.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/CoreContents.prefab.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/DebugTools.prefab",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/DebugTools.prefab",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/DebugTools.prefab.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/DebugTools.prefab.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/ExperienceLogger.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/ExperienceLogger.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/ExperienceLogger.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/ExperienceLogger.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/HumanEvaluator.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/HumanEvaluator.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/HumanEvaluator.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/HumanEvaluator.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/PermissionChecker.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/PermissionChecker.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/PermissionChecker.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/PermissionChecker.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/SandboxRuntime.prefab",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/SandboxRuntime.prefab",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/SandboxRuntime.prefab.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/SandboxRuntime.prefab.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/TcpSpeechReceiver.cs",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/TcpSpeechReceiver.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/TcpSpeechReceiver.cs.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/TcpSpeechReceiver.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font/NotoSansJP-VariableFont_wght SDF.asset",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font/NotoSansJP-VariableFont_wght SDF.asset",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font/NotoSansJP-VariableFont_wght SDF.asset.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font/NotoSansJP-VariableFont_wght SDF.asset.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font/Noto_Sans_JP.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font/Noto_Sans_JP.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/MyWork/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf.meta",
+      "after": "Assets/XVArenaIntegration/LegacySandbox/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/Scenes/Main.unity",
+      "after": "Assets/XVArenaIntegration/Scenes/Main.unity",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/Scenes/Main.unity.meta",
+      "after": "Assets/XVArenaIntegration/Scenes/Main.unity.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/README_Sample6_JP.md",
+      "after": "README/Reports/2026-11-16_import/README_Sample6_JP.md",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/README_Sample6_JP.md.meta",
+      "after": "README/Reports/2026-11-16_import/README_Sample6_JP.md.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime.meta",
+      "after": "Assets/XVArena/Scripts.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Editor/ArenaEditorMenu.cs",
+      "after": "Assets/XVArena/Editor/ArenaEditorMenu.cs",
+      "content_unchanged": false
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaCsvLog.cs",
+      "after": "Assets/XVArena/Scripts/ArenaCsvLog.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaCsvLog.cs.meta",
+      "after": "Assets/XVArena/Scripts/ArenaCsvLog.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaGeometry.cs",
+      "after": "Assets/XVArena/Scripts/ArenaGeometry.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaGeometry.cs.meta",
+      "after": "Assets/XVArena/Scripts/ArenaGeometry.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaPrototype.cs",
+      "after": "Assets/XVArena/Scripts/ArenaPrototype.cs",
+      "content_unchanged": false
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaPrototype.cs.meta",
+      "after": "Assets/XVArena/Scripts/ArenaPrototype.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaSimulation.cs",
+      "after": "Assets/XVArena/Scripts/ArenaSimulation.cs",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Runtime/ArenaSimulation.cs.meta",
+      "after": "Assets/XVArena/Scripts/ArenaSimulation.cs.meta",
+      "content_unchanged": true
+    },
+    {
+      "before": "Assets/XVArena/Scenes/StarHarvest.unity",
+      "after": "Assets/XVArena/Scenes/StarHarvest.unity",
+      "content_unchanged": false
+    }
+  ],
+  "added_assets": [
+    "Assets/XVArena/Editor/ArenaPlayChecks.cs",
+    "Assets/XVArena/Editor/ArenaPlayChecks.cs.meta",
+    "Assets/XVArena/Editor/XVArena.Editor.asmdef",
+    "Assets/XVArena/Editor/XVArena.Editor.asmdef.meta",
+    "Assets/XVArena/Prefabs.meta",
+    "Assets/XVArena/Prefabs/StarHarvestRoot.prefab",
+    "Assets/XVArena/Prefabs/StarHarvestRoot.prefab.meta",
+    "Assets/XVArena/Scripts/XVArena.Runtime.asmdef",
+    "Assets/XVArena/Scripts/XVArena.Runtime.asmdef.meta",
+    "Assets/XVArenaIntegration.meta",
+    "Assets/XVArenaIntegration/Editor.meta",
+    "Assets/XVArenaIntegration/Editor/ArenaIntegrationMenu.cs",
+    "Assets/XVArenaIntegration/Editor/ArenaIntegrationMenu.cs.meta",
+    "Assets/XVArenaIntegration/Projection.meta",
+    "Assets/XVArenaIntegration/Scenes.meta",
+    "Assets/XVArenaIntegration/Scripts.meta"
+  ],
+  "unexpected_changes": [],
+  "stale_paths": [],
+  "game_references_internal": true,
+  "existing_meta_bytes_preserved": true,
+  "template": "No operation targeted Sample6_Template",
+  "editor_validation": "Blocked by Unity Editor Software Terms; not executed"
+}

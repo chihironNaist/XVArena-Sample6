@@ -1,0 +1,6 @@
+?? .vsconfig
+?? Assets/XVArena.meta
+?? Assets/XVArena/
+?? README/
+?? UpgradeLog.htm
+?? XVArena_StarHarvest_Unity_v0_1.zip

@@ -1,0 +1,9 @@
+StarHarvestCoreChecks exit=0
+
+XVArena.Runtime exit=0
+
+XVArena.Editor exit=0
+
+XVArena.Integration.Editor exit=0
+
+XVArena.Integration.Tracking exit=0

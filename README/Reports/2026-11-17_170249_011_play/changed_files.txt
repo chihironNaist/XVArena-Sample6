@@ -1,0 +1,9 @@
+C:\MRTest\Sample6\Assets\XVArena\Editor\ArenaCoreChecks.cs
+C:\MRTest\Sample6\Assets\XVArena\Editor\ArenaPlayChecks.cs
+C:\MRTest\Sample6\Assets\XVArena\Prefabs\StarHarvestRoot.prefab
+C:\MRTest\Sample6\Assets\XVArena\Scripts\ArenaCsvLog.cs
+C:\MRTest\Sample6\Assets\XVArena\Scripts\ArenaPrototype.cs
+C:\MRTest\Sample6\README\HANDOVER.md
+C:\MRTest\Sample6\README\INDEX.md
+C:\MRTest\Sample6\README\OPERATIONS.md
+C:\MRTest\Sample6\README\SPECIFICATION.md

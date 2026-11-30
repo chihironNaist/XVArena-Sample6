@@ -1,0 +1,42 @@
+ D Assets/Editor/MrealHapticEditorFix.cs
+ D Assets/Editor/MrealHapticEditorFix.cs.meta
+ D Assets/HeadTrackingFollower.cs
+ D Assets/HeadTrackingFollower.cs.meta
+ D Assets/MyWork.meta
+ D Assets/MyWork/AIRStateSender.cs
+ D Assets/MyWork/AIRStateSender.cs.meta
+ D Assets/MyWork/ActionVerifier.cs
+ D Assets/MyWork/ActionVerifier.cs.meta
+ D Assets/MyWork/Capsule.prefab
+ D Assets/MyWork/Capsule.prefab.meta
+ D Assets/MyWork/CoreContents.prefab
+ D Assets/MyWork/CoreContents.prefab.meta
+ D Assets/MyWork/DebugTools.prefab
+ D Assets/MyWork/DebugTools.prefab.meta
+ D Assets/MyWork/ExperienceLogger.cs
+ D Assets/MyWork/ExperienceLogger.cs.meta
+ D Assets/MyWork/Font.meta
+ D "Assets/MyWork/Font/NotoSansJP-VariableFont_wght SDF.asset"
+ D "Assets/MyWork/Font/NotoSansJP-VariableFont_wght SDF.asset.meta"
+ D Assets/MyWork/Font/Noto_Sans_JP.meta
+ D Assets/MyWork/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf
+ D Assets/MyWork/Font/Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf.meta
+ D Assets/MyWork/HumanEvaluator.cs
+ D Assets/MyWork/HumanEvaluator.cs.meta
+ D Assets/MyWork/PermissionChecker.cs
+ D Assets/MyWork/PermissionChecker.cs.meta
+ D Assets/MyWork/SandboxRuntime.prefab
+ D Assets/MyWork/SandboxRuntime.prefab.meta
+ D Assets/MyWork/TcpSpeechReceiver.cs
+ D Assets/MyWork/TcpSpeechReceiver.cs.meta
+ D Assets/Scenes/Main.unity
+ D Assets/Scenes/Main.unity.meta
+?? .codex/
+?? .vsconfig
+?? Assets/XVArena.meta
+?? Assets/XVArena/
+?? Assets/XVArenaIntegration.meta
+?? Assets/XVArenaIntegration/
+?? README/
+?? UpgradeLog.htm
+?? XVArena_StarHarvest_Unity_v0_1.zip
