@@ -33,8 +33,9 @@ IntegrationだけをコピーしてMREAL環境を再現することはできま�
 
 ゲームPrefabには設備用カメラ・SDK・VICON設定を直接追加せず、
 設備用シーンやIntegration内のアダプタからゲームの公開APIへ接続してください。
-既存の `SetDestination(playerIndex, cell)` と `RequestStomp(playerIndex, source)` が入口です。
-身体追跡データの解釈、両足判定、時刻同期は今回実装していません。
+PCの `SetDestination(playerIndex, cell)` と `RequestStomp(playerIndex, source)` は足モードでは無効です。
+ゲーム単体でSimulated Feetも動作します。実機は `ArenaFootSource` を実装する `ViconInputManager` と、外部のDataStream受信側が必要です。
+接地・ジャンプは共通ロジックで判定します。機器の時計同期・表示遅延の実測は含みません。[操作手順](OPERATIONS.md) を参照。
 
 ## PCを変えるとき
 

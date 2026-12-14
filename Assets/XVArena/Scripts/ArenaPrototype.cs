@@ -7,8 +7,21 @@ using UnityEngine.Rendering.Universal;
 namespace XVArena
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(200)]
     public sealed class ArenaPrototype : MonoBehaviour
     {
+        [Header("Controls")]
+        public ArenaInputMode inputMode;
+        [Tooltip("Only used in VICON mode. Assign the scene's ViconInputManager.")]
+        public ArenaFootSource footSource;
+        public JumpSettings jumpSettings = new JumpSettings();
+        private JumpTuning jumpTuning;
+        private ArenaInputMode activeMode;
+        private bool waitingForCalibration;
+        private readonly SimulatedFeet[] simulated = new SimulatedFeet[2];
+        private readonly MeshRenderer[] shoes = new MeshRenderer[4];
+        private bool UsesFeet => activeMode!=ArenaInputMode.MouseKeyboard;
+        private string FootSourceName => activeMode==ArenaInputMode.VICON ? "vicon" : "simulated_feet";
         [Header("Board (Unity XZ plane; 1 unit = 1 metre)")]
         [Range(3, 24)] public int columns = 6;
         [Range(3, 24)] public int rows = 8;
@@ -24,12 +37,18 @@ namespace XVArena
         [Min(.1f)] public float invulnerabilitySeconds = 2;
         public float moveStepSeconds = .18f;
         [Header("Output")]
+        [Tooltip("Edge nearest the entrance, in the unrotated Game view. Only affects the floor artwork at startup.")]
+        public TitleEntrance titleEntrance=TitleEntrance.BlueLeftEdge;
         public Camera floorCamera;
         [Tooltip("Optional image output. Leave empty for the standalone Game view.")]
         public RenderTexture floorOutput;
         public bool projectionMode;
         public bool showHud = true;
         public bool showCellLabels;
+        [Tooltip("F3: diagnostics in the Game view. Hidden during direct floor-only output.")]
+        public bool showDebug;
+        private bool DebugVisible => showDebug && (!projectionMode || floorOutput!=null);
+        private readonly ArenaDebugOverlay debugOverlay = new ArenaDebugOverlay();
         [Header("Logging")]
         public bool recordCsv = true;
         [Range(1, 30)] public int positionLogHz = 10;
@@ -44,7 +63,6 @@ namespace XVArena
         private readonly Mesh[] crackMeshes=new Mesh[3], fragmentMeshes=new Mesh[4];
         private MaterialPropertyBlock tint;
         private TileVisual[,] tiles;
-        private readonly MeshRenderer[] playerRings = new MeshRenderer[2];
         private readonly MeshRenderer[] playerCores = new MeshRenderer[2];
         private readonly List<GridCell>[] paths = { new List<GridCell>(), new List<GridCell>() };
         private readonly GridCell[] destinations = new GridCell[2];
@@ -110,6 +128,9 @@ namespace XVArena
             floorCamera.transform.localRotation = Quaternion.Euler(90,0,0);
             floorCamera.targetTexture = floorOutput;
             BuildBoard();
+            art=new ArenaFloorArt(transform,columns,rows,cellMetres,playerColors);
+            jumpTuning=new JumpTuning(jumpSettings,Path.Combine(Application.persistentDataPath,"StarHarvest"));
+            jumpTuning.Load(startup:true);
             NewRound();
         }
 
@@ -153,34 +174,99 @@ namespace XVArena
             }
             for (int p=0;p<2;p++)
             {
-                playerRings[p] = Shape("P"+(p+1)+" ring", ring, Vector3.zero, new Vector3(.7f,1,.7f)*cellMetres, playerColors[p]);
                 playerCores[p] = Shape("P"+(p+1)+" core", disk, Vector3.zero, new Vector3(.31f,1,.31f)*cellMetres, playerColors[p]);
+                for (int side=0;side<2;side++)
+                    shoes[2*p+side]=Shape("P"+(p+1)+(side==0?" Left foot":" Right foot"),disk,
+                        Vector3.zero,Vector3.one,playerColors[p]);
             }
             hover = Shape("Mouse cell", ring, Vector3.zero, new Vector3(.84f,1,.84f)*cellMetres, new Color(.4f,.5f,.65f));
             destinationRing = Shape("Mouse destination", diamond, Vector3.zero, new Vector3(.12f,1,.12f)*cellMetres, Color.white);
         }
 
+        public RoundPhase Phase => entrance.Phase;
+        private ArenaEntrance entrance;
+        private ArenaFloorArt art;
+        private bool InLobby => Phase!=RoundPhase.Playing;
+        private GridCell StartCell(int p) => ArenaEntrance.Start(p,columns,rows);
+
         public void NewRound()
         {
-            double now = Now;
-            if (model != null) model.End(now, "restart");
-            if (log != null) { log.Dispose(); log = null; }
-            logError = null; requests.Clear(); lastSoftwareDelay = -1;
-            if (recordCsv)
-            {
-                try { log = new ArenaCsvLog(LogDirectory, now); }
-                catch (Exception ex) { logError = ex.Message; Debug.LogWarning("CSV unavailable: "+ex.Message); }
-            }
+            double now=Now;
+            if (model!=null && model.Running) model.End(now,"restart");
+            if (log!=null) { log.Dispose(); log=null; }
+            activeMode=inputMode;
+            waitingForCalibration=activeMode==ArenaInputMode.VICON;
+            validHover=false;
+            logError=null; requests.Clear(); lastSoftwareDelay=-1;
+            entrance=new ArenaEntrance();
+            art.Reset();
             var rules = new ArenaRules { Columns=columns, Rows=rows, CrystalCount=Mathf.Clamp(crystals,1,columns*rows-2),
                 Seed=seed, RoundSeconds=Math.Max(1,roundSeconds), BreakDelay=Math.Max(.01,breakDelaySeconds), RestoreSeconds=Math.Max(.1,restoreSeconds),
                 MaxStompCharges=Mathf.Clamp(maxStompCharges,1,10), RechargeSeconds=Math.Max(.1,rechargeSeconds), InvulnerabilitySeconds=Math.Max(.1,invulnerabilitySeconds) };
-            model = new ArenaSimulation(rules);
-            model.Occurred += OnEvent;
+            model=new ArenaSimulation(rules,UsesFeet ? jumpSettings : null,cellMetres,preview:true);
+            model.Occurred+=OnEvent;
+            for(int p=0;p<2;p++)
+            {
+                paths[p].Clear(); hasDestination[p]=false; nextMove[p]=now;
+                GridCell c=StartCell(p);
+                c.Z+=p==0 ? 1 : -1;
+                if (!UsesFeet) model.Players[p]=c;
+                drawnPositions[p]=LocalCell(c,.22f);
+                simulated[p]=activeMode==ArenaInputMode.SimulatedFeet ? new SimulatedFeet(p,columns,rows,cellMetres,now,true) : null;
+            }
+            board.gameObject.SetActive(false);
+            status="VICON: stand still on the two start pads. C: manually calibrate all four shoes.";
+        }
+
+        private void StartPlaying(double now)
+        {
+            if (recordCsv)
+            {
+                try { log = UsesFeet ? new ArenaCsvLog(LogDirectory,now,FootSourceName+"_jump_v1") : new ArenaCsvLog(LogDirectory,now); }
+                catch (Exception ex) { logError=ex.Message; Debug.LogWarning("CSV unavailable: "+ex.Message); }
+            }
             model.Reset(now);
-            for(int p=0;p<2;p++) { paths[p].Clear(); hasDestination[p]=false; nextMove[p]=now; drawnPositions[p]=LocalCell(model.Players[p],.22f); }
             nextSample=now; nextFlush=now+.5;
-            status="Collect crystals. Stomp: center stays intact, four neighbours collapse.";
-            UpdateVisuals(now);
+            status=UsesFeet ? "Jump and land with both feet on one tile to stomp." :
+                "Collect crystals. Stomp: center stays intact, four neighbours collapse.";
+        }
+
+        // Mouse counterpart of walking to a pad. The same hold and countdown apply.
+        public void MoveToStart(int p)
+        {
+            if (InLobby && !UsesFeet && (p==0 || p==1)) model.Players[p]=StartCell(p);
+        }
+
+        private void Approach(int p,int dx,int dz,double now)
+        {
+            if (now<nextMove[p] || (dx==0 && dz==0)) return;
+            var c=model.Players[p];
+            var target=new GridCell(c.X+dx,c.Z+dz);
+            if (!model.Inside(target) || target.Equals(model.Players[1-p])) return;
+            model.Players[p]=target;
+            nextMove[p]=now+Math.Max(.05,moveStepSeconds);
+        }
+
+        private void UpdateEntrance(double now,FootPair first,FootPair second)
+        {
+            if (UsesFeet)
+            {
+                model.Feet[0].Preview(first);
+                model.Feet[1].Preview(second);
+            }
+            else
+            {
+                Approach(0,Axis(KeyCode.A,KeyCode.D),Axis(KeyCode.S,KeyCode.W),now);
+                Approach(1,Axis(KeyCode.LeftArrow,KeyCode.RightArrow),Axis(KeyCode.DownArrow,KeyCode.UpArrow),now);
+                if (Input.GetMouseButtonDown(0) && TryMouseCell(out var cell))
+                    for(int p=0;p<2;p++) if (cell.Equals(StartCell(p))) MoveToStart(p);
+            }
+            bool OnPad(int p) => UsesFeet ? !waitingForCalibration && ArenaEntrance.OnPad(model.Feet[p],StartCell(p)) :
+                model.Players[p].Equals(StartCell(p));
+            entrance.Update(now,OnPad(0),OnPad(1));
+            bool showBoard=Phase!=RoundPhase.Title;
+            if (board.gameObject.activeSelf!=showBoard) board.gameObject.SetActive(showBoard);
+            if (!InLobby) StartPlaying(now);
         }
 
         private void Update()
@@ -189,19 +275,33 @@ namespace XVArena
             double now=Now;
             floorCamera.targetTexture=floorOutput;
             float aspect = floorOutput != null ? (float)floorOutput.width/floorOutput.height : (float)Math.Max(1,Screen.width)/Math.Max(1,Screen.height);
-            float pad = projectionMode ? .15f : 1.6f;
             floorCamera.aspect=aspect;
-            floorCamera.orthographicSize=Mathf.Max(rows*cellMetres*.5f+pad,(columns*cellMetres*.5f+pad)/aspect);
-            if(Input.GetKeyDown(KeyCode.R)) { NewRound(); now=Now; }
+            if(inputMode!=activeMode || Input.GetKeyDown(KeyCode.R)) { NewRound(); now=Now; }
             if(Input.GetKeyDown(KeyCode.Alpha1)) selected=0;
             if(Input.GetKeyDown(KeyCode.Alpha2)) selected=1;
             if(Input.GetKeyDown(KeyCode.Tab)) selected=1-selected;
             if(Input.GetKeyDown(KeyCode.H)) showHud=!showHud;
+            if(Input.GetKeyDown(KeyCode.F3)) showDebug=!showDebug;
             if(Input.GetKeyDown(KeyCode.F)) { projectionMode=!projectionMode; showHud=!projectionMode; }
             if(Input.GetKeyDown(KeyCode.G)) showCellLabels=!showCellLabels;
-            model.Tick(now);
-            validHover=TryMouseCell(out hoverCell);
-            if(model.Running)
+            // Keep the board between the panels without resizing the equipment output.
+            float pad=projectionMode ? .15f : 1.6f;
+            float halfWidth=columns*cellMetres*.5f;
+            float widthForCamera=halfWidth+pad;
+            if (DebugVisible && floorOutput==null)
+                widthForCamera=Mathf.Max(widthForCamera,halfWidth/ArenaDebugOverlay.BoardWidthFraction);
+            floorCamera.orthographicSize=Mathf.Max(rows*cellMetres*.5f+pad,widthForCamera/aspect);
+            bool starting=InLobby;
+            FootPair first=default,second=default;
+            if(UsesFeet && (starting || model.Running)) ReadFeet(now,out first,out second);
+            if(starting) UpdateEntrance(now,first,second);
+            if(!InLobby && model.Running)
+            {
+                if(UsesFeet) model.StepFeet(first,second,now,FootSourceName);
+                else model.Tick(now);
+            }
+            validHover=!InLobby && !UsesFeet && TryMouseCell(out hoverCell);
+            if(!starting && model.Running && !UsesFeet)
             {
                 if(validHover && !PointerOverHud() && Input.GetMouseButtonDown(0)) SetDestination(selected,hoverCell);
                 if(validHover && !PointerOverHud() && Input.GetMouseButtonDown(1)) RequestStomp(selected,"mouse_right");
@@ -214,7 +314,10 @@ namespace XVArena
                 for(int p=0;p<2;p++) AdvancePath(p,now);
             }
             now=Now;
-            UpdateVisuals(now);
+            if (Phase!=RoundPhase.Title) UpdateVisuals(now);
+            art.Draw(now,entrance,activeMode,waitingForCalibration,model,drawnPositions,
+                floorCamera.orthographicSize,aspect,projectionMode || DebugVisible,titleEntrance);
+            if (InLobby) return;
             if(now>=nextSample)
             {
                 nextSample=now+1.0/Math.Max(1,positionLogHz);
@@ -223,9 +326,56 @@ namespace XVArena
             if(now>=nextFlush) { nextFlush=now+.5; if(log!=null) log.Flush(); }
         }
 
+        private static int Axis(KeyCode minus, KeyCode plus)
+        { return (Input.GetKey(plus)?1:0)-(Input.GetKey(minus)?1:0); }
+
+        private FootPair RawPair(int index)
+        {
+            var l=footSource.GetReading(index); var r=footSource.GetReading(index+1);
+            if (l.Signal!=FootSignal.Live || r.Signal!=FootSignal.Live) return default;
+            return new FootPair(new FootPoint(l.Raw.x,l.Raw.y,l.Raw.z),new FootPoint(r.Raw.x,r.Raw.y,r.Raw.z));
+        }
+
+        private void ReadFeet(double now,out FootPair first,out FootPair second)
+        {
+            first=second=default;
+            if (activeMode==ArenaInputMode.SimulatedFeet)
+            {
+                first=simulated[0].Sample(now,Axis(KeyCode.A,KeyCode.D),Axis(KeyCode.S,KeyCode.W),
+                    Input.GetKeyDown(KeyCode.Space),Input.GetKey(KeyCode.Q),Input.GetKey(KeyCode.E),InLobby);
+                second=simulated[1].Sample(now,Axis(KeyCode.LeftArrow,KeyCode.RightArrow),Axis(KeyCode.DownArrow,KeyCode.UpArrow),
+                    Input.GetKeyDown(KeyCode.RightControl),Input.GetKey(KeyCode.Comma),Input.GetKey(KeyCode.Period),InLobby);
+            }
+            else
+            {
+                bool available=footSource!=null && footSource.isActiveAndEnabled;
+                if (available) footSource.ReadFeet(now,out first,out second);
+                if (InLobby && (!available || footSource.Calibrated==false)) waitingForCalibration=true;
+                if (waitingForCalibration)
+                {
+                    first=available ? RawPair(0) : default;
+                    second=available ? RawPair(2) : default;
+                    bool automatic=entrance.CanCalibrate(now,first,second,columns,rows,cellMetres);
+                    if (!available) status="VICON: assign and enable the foot source in the Inspector.";
+                    else if (automatic || Input.GetKeyDown(KeyCode.C))
+                    {
+                        if (footSource.Calibrate(now))
+                        {
+                            waitingForCalibration=false;
+                            // Only use calibrated samples for the readiness hold.
+                            first=second=default;
+                        }
+                        else status="VICON: need four live, distinct shoe positions. Stand still with all feet down and press C again.";
+                    }
+                    else status="VICON: stand still on the two start pads. C: manually calibrate all four shoes.";
+                    return;
+                }
+            }
+        }
+
         public bool RequestStomp(int playerIndex, string source)
         {
-            if(model==null) return false;
+            if(model==null || !model.Running || UsesFeet) return false;
             bool ok=model.TryStomp(playerIndex,Now,source);
             if(!ok) status="Stomp unavailable: need a charge, an intact center and an intact neighbour.";
             return ok;
@@ -233,7 +383,7 @@ namespace XVArena
 
         public void SetDestination(int playerIndex, GridCell cell)
         {
-            if(playerIndex<0 || playerIndex>1 || model==null || !model.Running) return;
+            if(UsesFeet || playerIndex<0 || playerIndex>1 || model==null || !model.Running) return;
             paths[playerIndex]=model.FindPath(playerIndex,cell);
             hasDestination[playerIndex]=paths[playerIndex].Count>0;
             destinations[playerIndex]=cell;
@@ -268,6 +418,12 @@ namespace XVArena
             float a=(float)floorOutput.width/floorOutput.height;
             float w=Screen.width,h=w/a;
             if(h>Screen.height) { h=Screen.height;w=h*a; }
+            if (DebugVisible)
+            {
+                float boardWidth=h*columns*cellMetres/(2*floorCamera.orthographicSize);
+                float fit=Mathf.Min(1,Screen.width*ArenaDebugOverlay.BoardWidthFraction/boardWidth);
+                w*=fit; h*=fit;
+            }
             return new Rect((Screen.width-w)*.5f,(Screen.height-h)*.5f,w,h);
         }
 
@@ -285,9 +441,9 @@ namespace XVArena
 
         private bool PointerOverHud()
         {
-            if(!showHud) return false;
             float y=(Screen.height-Input.mousePosition.y)*1080f/Math.Max(1,Screen.height);
-            return y<115 || y>930;
+            float x=Input.mousePosition.x*1920f/Math.Max(1,Screen.width);
+            return (showHud && (y<115 || y>930)) || (DebugVisible && ArenaDebugOverlay.Contains(x,y,UsesFeet));
         }
 
         private void UpdateVisuals(double now)
@@ -344,18 +500,39 @@ namespace XVArena
             }
             for(int p=0;p<2;p++)
             {
+                playerCores[p].enabled=!UsesFeet;
+                shoes[p*2].enabled=shoes[p*2+1].enabled=false;
+                if(UsesFeet)
+                {
+                    var feet=model.Feet[p];
+                    if (!feet.Sample.Tracked) continue;
+                    var l=feet.Sample.Left; var r=feet.Sample.Right;
+                    DrawShoe(2*p,l,feet.Left.X>=0);
+                    DrawShoe(2*p+1,r,feet.Right.X>=0);
+                    continue;
+                }
                 Vector3 target=LocalCell(model.Players[p],.22f);
                 drawnPositions[p]=Vector3.MoveTowards(drawnPositions[p],target,cellMetres*12*Time.unscaledDeltaTime);
-                playerRings[p].transform.localPosition=drawnPositions[p];
                 playerCores[p].transform.localPosition=drawnPositions[p]+Vector3.up*.01f;
-                float size=(p==selected?.76f:.61f)*cellMetres;
-                playerRings[p].transform.localScale=new Vector3(size,1,size);
-                ArenaGeometry.Tint(playerRings[p],model.IsInvulnerable(p,now)?Color.white:playerColors[p],tint);
+                float size=(p==selected?.39f:.31f)*cellMetres;
+                playerCores[p].transform.localScale=new Vector3(size,1,size);
+                ArenaGeometry.Tint(playerCores[p],model.IsInvulnerable(p,now)?Color.white:playerColors[p],tint);
             }
             hover.enabled=validHover && !PointerOverHud() && !projectionMode && model.At(hoverCell).Phase!=TilePhase.Broken;
             if(hover.enabled) hover.transform.localPosition=LocalCell(hoverCell,.18f);
             destinationRing.enabled=hasDestination[selected] && model.At(destinations[selected]).Phase!=TilePhase.Broken;
             if(destinationRing.enabled) destinationRing.transform.localPosition=LocalCell(destinations[selected],.19f);
+        }
+
+        private void DrawShoe(int index,FootPoint foot,bool grounded)
+        {
+            var shoe=shoes[index];
+            if (Mathf.Abs(foot.X)>=columns*cellMetres*.5f || Mathf.Abs(foot.Z)>=rows*cellMetres*.5f) return;
+            shoe.enabled=true;
+            shoe.transform.localPosition=new Vector3(foot.X,.24f,foot.Z);
+            float size=(grounded ? .17f : .09f)*cellMetres;
+            shoe.transform.localScale=new Vector3(size,1,size);
+            ArenaGeometry.Tint(shoe,grounded && !model.IsInvulnerable(index/2,Now) ? playerColors[index/2] : Color.white,tint);
         }
 
         private void PoseTilePart(MeshRenderer part, GridCell cell, float height)
@@ -384,6 +561,8 @@ namespace XVArena
 
         private void OnEvent(ArenaEvent e)
         {
+            if(e.Type=="split_landing") status="P"+(e.Player+1)+": land both feet on the same tile. No charge used.";
+            if(e.Type=="stomp_unavailable") status="Jump landed. Stomp unavailable: need a charge and intact tiles.";
             if(e.Type=="stomp_requested")
             { requests[e.ActionId]=e.Time; status="P"+(e.Player+1)+" CROSS STOMP! Red cracks spread, then tiles break away. Center stays intact."; }
             if(e.Type=="break_state_changed")
@@ -403,11 +582,35 @@ namespace XVArena
         {
             if(log==null) return;
             Vector3 pos=e.Cell.X<0?Vector3.zero:transform.TransformPoint(LocalCell(e.Cell));
-            log.Record(e,Time.frameCount,pos.x,pos.z,model.Scores[0],model.Scores[1]);
+            var pair=UsesFeet && e.Player>=0 ? model.Feet[e.Player].Sample : default;
+            bool contactEvent=e.Type=="player_entered" || e.Type=="jump_landed" || e.Type=="split_landing" ||
+                e.Type=="crystal_collected" || e.Type=="collapse_penalty" || e.Type=="stomp_requested";
+            log.Record(e,Time.frameCount,pos.x,pos.z,model.Scores[0],model.Scores[1],
+                contactEvent ? pair.Frame : null,contactEvent ? pair.CaptureTime : null);
         }
 
         private void WriteSample(int p,double now)
         {
+            if (UsesFeet)
+            {
+                if (log==null) return;
+                var tracker=model.Feet[p];
+                var pair=tracker.Sample;
+                if (!pair.Tracked)
+                {
+                    Write(new ArenaEvent { Type="tracking_lost",Player=p,Cell=tracker.Center,Time=now,Source=FootSourceName });
+                    return;
+                }
+                for(int side=0;side<2;side++)
+                {
+                    var foot=side==0 ? pair.Left : pair.Right;
+                    var pos=transform.TransformPoint(new Vector3(foot.X,0,foot.Z));
+                    var e=new ArenaEvent { Type="foot_sample",Player=p,Cell=side==0 ? tracker.Left : tracker.Right,Time=now,
+                        Source=FootSourceName,Detail=(side==0?"left":"right")+";height_m="+foot.Height.ToString("F4",System.Globalization.CultureInfo.InvariantCulture) };
+                    log.Record(e,Time.frameCount,pos.x,pos.z,model.Scores[0],model.Scores[1],pair.Frame,pair.CaptureTime);
+                }
+                return;
+            }
             // Cell-center samples are a mouse/keyboard simulation, not measured body position.
             Write(new ArenaEvent { Type="position_sample",Player=p,Cell=model.Players[p],Time=now,
                 Source="simulated_grid",Detail="cell center; not VICON" });
@@ -434,8 +637,10 @@ namespace XVArena
             if(floorOutput!=null) GUI.DrawTexture(PreviewRect(),floorOutput,ScaleMode.StretchToFill,false);
             Matrix4x4 old=GUI.matrix;
             GUI.matrix=Matrix4x4.TRS(Vector3.zero,Quaternion.identity,new Vector3(Screen.width/1920f,Screen.height/1080f,1));
-            if(showCellLabels) DrawCellLabels();
-            if(showHud)
+            if(showCellLabels && !InLobby) DrawCellLabels();
+            if(showHud && InLobby && waitingForCalibration)
+                GUI.Label(new Rect(36,1000,1800,45),status,textStyle);
+            if(showHud && !InLobby)
             {
                 Panel(new Rect(0,0,1920,108),new Color(.015f,.03f,.055f,.96f));
                 GUI.Label(new Rect(38,17,480,45),"STAR HARVEST",titleStyle);
@@ -444,28 +649,43 @@ namespace XVArena
                 {
                     float x=700+p*390;
                     Panel(new Rect(x,23,5,61),playerColors[p]);
-                    GUI.Label(new Rect(x+20,24,195,30),"PLAYER "+(p+1)+(p==selected?" / MOUSE":""),smallStyle);
+                    string input=UsesFeet ? (waitingForCalibration ? " / WAIT" : !model.Feet[p].Sample.Tracked ? " / LOST" :
+                        !model.Feet[p].OnBoard ? " / OUT" : activeMode==ArenaInputMode.VICON ? " / VICON" : " / SIM")
+                        : p==selected?" / MOUSE":"";
+                    GUI.Label(new Rect(x+20,24,195,30),"PLAYER "+(p+1)+input,smallStyle);
                     GUI.Label(new Rect(x+207,24,110,58),model.Scores[p].ToString("00"),scoreStyle);
                     string charge="STOMP "+model.StompCharges[p]+" / "+model.Rules.MaxStompCharges;
                     if(model.StompCharges[p]<model.Rules.MaxStompCharges) charge+="  +1 in "+Math.Ceiling(model.RechargeRemaining(p,Now)).ToString("0")+"s";
                     else charge+="  READY";
                     GUI.Label(new Rect(x+20,72,340,28),charge,smallStyle);
                 }
-                GUI.Label(new Rect(1570,23,300,58),Math.Ceiling(model.Remaining(Now)).ToString("000")+" s",scoreStyle);
+                GUI.Label(new Rect(1570,23,300,58),waitingForCalibration ? "WAIT" : Math.Ceiling(model.Remaining(Now)).ToString("000")+" s",scoreStyle);
                 Panel(new Rect(0,936,1920,144),new Color(.015f,.03f,.055f,.96f));
                 GUI.Label(new Rect(36,947,1460,33),status,textStyle);
-                GUI.Label(new Rect(36,989,1750,27),"L-click: move / collect    R-click: stomp selected player    1 / 2: select    P1: WASD + Space    P2: arrows + Right Ctrl",smallStyle);
-                GUI.Label(new Rect(36,1020,1780,26),"R: reset    F: floor-only    H: HUD    G: cell IDs    Center stays intact / warning "+model.Rules.BreakDelay.ToString("0.#")+"s / restore "+model.Rules.RestoreSeconds.ToString("0.#")+"s / HIT: crystals HALF",smallStyle);
-                if(GUI.Button(new Rect(1675,946,205,38),"NEW ROUND [R]")) NewRound();
+                string help=activeMode==ArenaInputMode.SimulatedFeet ?
+                    "SIMULATED FEET    P1: WASD / Space to jump / Q or E to lift one foot    P2: arrows / Right Ctrl to jump / comma or period to lift one foot"
+                    : activeMode==ArenaInputMode.VICON ? "VICON    R: return to start pads    Jump and land on one tile. Small white dots = lifted feet."
+                    : "L-click: move / collect    R-click: stomp selected player    1 / 2: select    P1: WASD + Space    P2: arrows + Right Ctrl";
+                GUI.Label(new Rect(36,989,1750,27),help,smallStyle);
+                GUI.Label(new Rect(36,1020,1780,26),"R: reset    F: floor-only    H: HUD    G: cell IDs    F3: debug    Center stays intact / warning "+model.Rules.BreakDelay.ToString("0.#")+"s / restore "+model.Rules.RestoreSeconds.ToString("0.#")+"s / HIT: crystals HALF",smallStyle);
+                if(GUI.Button(new Rect(1675,946,205,38),"TITLE [R]")) NewRound();
                 string stamp=lastSoftwareDelay<0?"No stomp yet":("Last request -> state: "+(lastSoftwareDelay*1000).ToString("F1")+" ms (includes wait; software only)");
                 GUI.Label(new Rect(36,1048,1600,26),stamp+"   |   CSV: "+(logError!=null||log!=null&&log.LastError!=null?"ERROR - see Console":recordCsv?"ON":"OFF"),smallStyle);
-                if(!model.Running)
+                if(!model.Running && !InLobby)
                 {
                     Panel(new Rect(580,390,760,255),new Color(.012f,.025f,.06f,.97f));
                     string winner=model.Scores[0]==model.Scores[1]?"DRAW":model.Scores[0]>model.Scores[1]?"PLAYER 1 WINS":"PLAYER 2 WINS";
                     GUI.Label(new Rect(630,430,660,70),winner,scoreStyle);
-                    GUI.Label(new Rect(705,525,560,50),"Press R to begin a new round",textStyle);
+                    GUI.Label(new Rect(705,525,560,50),"Press R to return to the title",textStyle);
                 }
+            }
+            if(DebugVisible)
+            {
+                // IMGUI controls must see mouse events as well as repaint events.
+                if(UsesFeet && debugOverlay.Edit(jumpTuning))
+                    foreach(var tracker in model.Feet) tracker.SettingsChanged();
+                if(Event.current.type==EventType.Repaint)
+                    debugOverlay.Draw(model,activeMode,footSource,waitingForCalibration,jumpTuning,playerColors,InLobby);
             }
             GUI.matrix=old;
         }
@@ -492,6 +712,7 @@ namespace XVArena
 
         private void OnDestroy()
         {
+            art?.Dispose();
             if(model!=null && !quitLogged) model.End(Now,"component_destroyed");
             if(log!=null) { log.Dispose();log=null; }
             if(board!=null) Destroy(board.gameObject);

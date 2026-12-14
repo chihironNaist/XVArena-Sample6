@@ -10,7 +10,7 @@
 | `Assets/XVArena/Resources` | ゲーム用シェーダー |
 | `Assets/XVArena/Editor` | ゲームだけのメニュー、ロジック検査、エクスポート |
 | `Assets/XVArenaIntegration/Scenes` | 既存MREALのMainシーン |
-| `Assets/XVArenaIntegration/Scripts` | 頭部追跡追従など設備側処理 |
+| `Assets/XVArenaIntegration/Scripts` | 頭部追跡追従、ViconInputManager（外部追跡先4つの読み取りと接地高の較正） |
 | `Assets/XVArenaIntegration/Editor` | 設備用メニュー、投影出力作成、既存DLL修正ツール |
 | `Assets/XVArenaIntegration/Projection` | 設備用RenderTextureの保存先 |
 | `Assets/XVArenaIntegration/LegacySandbox` | 旧MyWork。既存MainのPrefab・音声/TCP・評価処理・フォントを維持 |
@@ -21,6 +21,22 @@
 ゲームのEditorアセンブリはゲームRuntimeだけを参照します。
 ゲームからIntegrationやAssembly-CSharpを参照させないでください。
 RuntimeのURP参照は描画のための依存で、設備SDKへの依存ではありません。
+
+## タイトル・開始判定・歩行表示
+
+`ArenaEntrance` が各プレイヤーの待機時間とカウントダウンを管理します。待機中は `ArenaSimulation` のプレビューで足の位置だけを更新し、開始時に Reset してゲームの時刻と CSV をそろえます。タイトルとプレイは同じシーン内で切り替えます。
+
+`ArenaFloorArt` がタイトル文字、流れ星、開始位置、カウントダウン、歩行時のリングを一つの動的メッシュに描画します。床カメラで撮るため `Resources/XVArenaLight.shader` が必要です。歩行判定は `WalkEmitter` が靴ごとに行います。設備連携や外部フォントへの依存はありません。
+
+## デバッグ画面の保守
+
+`ArenaPrototype` が F3 と描画の可否を管理し、`ArenaDebugOverlay` が Game ビュー上に診断パネルを描きます。ジャンプ判定は `FootTracker`、攻撃可否は `ArenaSimulation` の記録を参照します。描画時に足の入力や攻撃の判定を再実行しません。
+
+`ArenaDebugOverlay.Edit` はマウスイベントでも呼び、描画は Repaint に限定します。`JumpTuning` は両足判定と Inspector が共有する `JumpSettings` の値を直接更新します。実際に設定が変わったときだけ、両方の `FootTracker.SettingsChanged()` で接地マスを保持したままジャンプ判定を解除します。
+
+保存は `Application.persistentDataPath/StarHarvest/jump-settings-v1.json` の1件。Play 開始時だけ自動読込します。R や C のたびにファイルを読み直すと未保存の調整が失われるため、ラウンド開始処理と分離しています。設定の単位は画面が cm・ms、ファイルが m・秒です。
+
+設備側の `ViconInputManager` は通常の読み取り時に各靴の有効性と更新からの経過時間を保存します。表示は `ArenaFootSource.GetReading` を介してその値を参照します。描画側で `Transform.hasChanged` を消費すると追跡が途切れるため、読み取りは設備側に集約します。インデックスは P1 左・右、P2 左・右の順です。
 
 ## 今回維持したもの
 
@@ -40,6 +56,7 @@ RuntimeのURP参照は描画のための依存で、設備SDKへの依存では�
 現行ルールは [SPECIFICATION.md](SPECIFICATION.md)、検証は
 [亀裂演出の報告](Reports/2026-11-30_cracks/REPORT.md) を参照してください。
 以前の報告にある自マス破壊・1点減点・同時使用1回の説明は旧仕様です。
+2026-12-14に両足ジャンプの判定を追加。PC・模擬足・VICONの選択は [操作方法](OPERATIONS.md)、確認範囲は [足入力の報告](Reports/2026-12-14_feet/REPORT.md) を参照。
 外部でコードを編集した後、Unityに反映されない場合は `Assets > Refresh` を実行し、コンパイル完了を待ちます。
 
 ## 次回作業

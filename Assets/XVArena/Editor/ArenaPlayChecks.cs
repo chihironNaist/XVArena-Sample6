@@ -25,7 +25,7 @@ namespace XVArena.Editor
         private static readonly List<string> checks=new List<string>();
         private static readonly List<string> errors=new List<string>();
         private static readonly List<ArenaEvent> events=new List<ArenaEvent>();
-        private static readonly string[] images={"01_movement_score.png","04_cross_warning.png","04b_crack_growth.png","02_break.png","05_half_penalty.png","06_recharge.png","03_reset.png"};
+        private static readonly string[] images={"00_title.png","00_countdown.png","01_movement_score.png","04_cross_warning.png","04b_crack_growth.png","02_break.png","05_half_penalty.png","06_recharge.png","03_reset.png"};
 
         [MenuItem("XV Arena/Run Play Checks")]
         public static void Run()
@@ -36,6 +36,8 @@ namespace XVArena.Editor
             var candidates=UnityEngine.Object.FindObjectsByType<ArenaPrototype>(FindObjectsSortMode.None);
             if(candidates.Length!=1 || candidates[0].gameObject.scene.path!=ArenaEditorMenu.ScenePath)
                 throw new InvalidOperationException("Run only in standalone StarHarvest with one root.");
+            if(candidates[0].inputMode!=ArenaInputMode.MouseKeyboard)
+                throw new InvalidOperationException("Select Mouse Keyboard for these desktop checks. Run Core Checks for the two-foot gesture.");
             game=candidates[0];
             directory=Path.GetFullPath(Path.Combine(Application.dataPath,"../README/Reports",DateTime.Now.ToString("yyyy-MM-dd_HHmmss_fff")+"_play"));
             Directory.CreateDirectory(directory);
@@ -71,6 +73,28 @@ namespace XVArena.Editor
                 if(stage==0)
                 {
                     game.NewRound(); model=game.Simulation;
+                    Require(!model.Running && game.Phase==RoundPhase.Title,"Expected title screen.");
+                    stageTime=now; stage=-1;
+                }
+                else if(stage==-1 && now-stageTime>.3)
+                {
+                    Capture("00_title.png");
+                    game.MoveToStart(0); stageTime=now; stage=-2;
+                }
+                else if(stage==-2 && now-stageTime>.7)
+                {
+                    Require(game.Phase==RoundPhase.Title && !game.RequestStomp(0,"test"),"One player started the round.");
+                    game.MoveToStart(1); stageTime=now; stage=-3;
+                }
+                else if(stage==-3 && game.Phase==RoundPhase.Countdown)
+                {
+                    Require(!model.Running && !game.RequestStomp(1,"test"),"Countdown accepted attack.");
+                    Capture("00_countdown.png"); stage=-4;
+                }
+                else if(stage==-4 && model.Running)
+                {
+                    Require(now-stageTime>=3.49 && game.Phase==RoundPhase.Playing,"Round started too soon.");
+                    checks.Add("PASS title, one-player wait, countdown and input lock.");
                     Require(model.Rules.MaxStompCharges==2 && model.Rules.RechargeSeconds==10 && model.Rules.BreakDelay==1,"Use default cross rules for this check.");
                     observedModel=model; observedModel.Occurred+=Observe;
                     int shortest=int.MaxValue;
@@ -170,8 +194,8 @@ namespace XVArena.Editor
                     checks.Add("PASS second charge recovers after twenty seconds; capacity two.");
                     observedModel.Occurred-=Observe; observedModel=null;
                     game.NewRound(); model=game.Simulation;
-                    Require(model.Running && model.Scores.All(s=>s==0) && model.StompCharges.All(s=>s==2),"Reset scores/charges failed.");
-                    Require(model.Players[0].Equals(new GridCell(0,0)) && model.Players[1].Equals(new GridCell(model.Rules.Columns-1,model.Rules.Rows-1)),"Reset positions failed.");
+                    Require(!model.Running && game.Phase==RoundPhase.Title && model.Scores.All(s=>s==0) && model.StompCharges.All(s=>s==2),"Reset scores/charges failed.");
+                    Require(model.Players[0].Equals(new GridCell(0,1)) && model.Players[1].Equals(new GridCell(model.Rules.Columns-1,model.Rules.Rows-2)),"Approach positions failed.");
                     Require(model.Tiles.Cast<TileState>().All(t=>t.Phase==TilePhase.Solid && t.CenterPulseUntil==0),"Reset tiles failed.");
                     Require(!model.IsInvulnerable(0,now) && !model.IsInvulnerable(1,now),"Reset immunity failed.");
                     checks.Add("PASS reset: positions, scores, all tiles, charges and immunity.");

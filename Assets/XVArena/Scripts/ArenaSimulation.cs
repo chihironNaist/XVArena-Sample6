@@ -4,6 +4,7 @@ using System.Collections.Generic;
 namespace XVArena
 {
     public enum TilePhase { Solid, Armed, Broken }
+    public enum StompResult { None, Fired, NoCharge, UnsafeCenter, NoTargets }
 
     [Serializable]
     public sealed class ArenaRules
@@ -70,10 +71,14 @@ namespace XVArena
     public sealed class ArenaSimulation
     {
         public readonly ArenaRules Rules;
+        public readonly FootTracker[] Feet;
+        private readonly GridCell[] previousLeft = new GridCell[2], previousRight = new GridCell[2];
+        private readonly bool[] landed = new bool[2];
         public TileState[,] Tiles { get; private set; }
         public GridCell[] Players { get; private set; }
         public int[] Scores { get; private set; }
         public int[] StompCharges { get; private set; }
+        public StompResult[] LastStomp { get; private set; }
         public double[] NextChargeAt { get; private set; }
         public double[] InvulnerableUntil { get; private set; }
         public bool Running { get; private set; }
@@ -85,11 +90,15 @@ namespace XVArena
         private int nextCrystal;
         private double lastTime;
 
-        public ArenaSimulation(ArenaRules rules)
+        public ArenaSimulation(ArenaRules rules, JumpSettings jumps=null, float cellMetres=1,bool preview=false)
         {
             rules.Validate();
             Rules = rules;
+            if (jumps!=null)
+                Feet = new[] { new FootTracker(jumps,rules.Columns,rules.Rows,cellMetres),
+                               new FootTracker(jumps,rules.Columns,rules.Rows,cellMetres) };
             Reset(0);
+            if (preview) Running=false;
         }
 
         public void Reset(double now)
@@ -103,12 +112,15 @@ namespace XVArena
             for (int z = 0; z < Rules.Rows; z++)
                 for (int x = 0; x < Rules.Columns; x++) Tiles[x, z] = new TileState();
             Players = new[] { new GridCell(0, 0), new GridCell(Rules.Columns - 1, Rules.Rows - 1) };
+            if (Feet!=null)
+                for(int p=0;p<2;p++) { Feet[p].Reset(); Players[p]=Feet[p].Center; }
             Scores = new int[2];
             StompCharges = new[] { Rules.MaxStompCharges, Rules.MaxStompCharges };
+            LastStomp = new StompResult[2];
             NextChargeAt = new[] { double.PositiveInfinity, double.PositiveInfinity };
             InvulnerableUntil = new double[2];
             Emit("round_started", -1, new GridCell(-1, -1), now, "system", "seed=" + Rules.Seed + ";rules=cross_v0_2");
-            RefillCrystals(now);
+            RefillCrystals(now,true);
         }
 
         private void CheckTime(double now)
@@ -171,7 +183,7 @@ namespace XVArena
                         Emit("crystal_destroyed", t.Owner, c, now, t.Source, "", t.ActionId, 0, t.CrystalId);
                         t.HasCrystal = false;
                     }
-                    for (int p = 0; p < 2; p++) if (Players[p].Equals(c)) ApplyPenalty(p, c, now, "collapse");
+                    for (int p = 0; p < 2; p++) if (Occupies(p,c)) ApplyPenalty(p, c, now, "collapse");
                 }
                 else if (t.Phase == TilePhase.Broken && now >= t.RestoreAt)
                 {
@@ -210,8 +222,49 @@ namespace XVArena
 
         public bool CanEnter(int p, GridCell c)
         {
-            return p >= 0 && p < 2 && Inside(c)
+            return Feet==null && p >= 0 && p < 2 && Inside(c)
                 && !Players[1 - p].Equals(c);
+        }
+
+        private bool Occupies(int p,GridCell c) => Feet==null ? Players[p].Equals(c) : Feet[p].Touches(c);
+
+        // Publish both players' current contacts before advancing the collapse timers.
+        // Real feet can cross, skip cells or share a cell. Never generate a synthetic path.
+        public void StepFeet(FootPair first,FootPair second,double now,string source)
+        {
+            if (Feet==null) throw new InvalidOperationException("Foot input is not enabled.");
+            CheckTime(now);
+            if (!Running) return;
+            for(int p=0;p<2;p++)
+            {
+                var feet=Feet[p];
+                previousLeft[p]=feet.Left; previousRight[p]=feet.Right;
+                landed[p]=feet.Update(p==0?first:second,now);
+                // Tick may end the round before this landing can start an attack.
+                if (landed[p]) LastStomp[p]=StompResult.None;
+                Players[p]=feet.Center;
+            }
+            Tick(now);
+            if (!Running) return;
+            for(int p=0;p<2;p++)
+            {
+                var feet=Feet[p];
+                EnterFoot(p,feet.Left,now,source);
+                if (!feet.Right.Equals(feet.Left)) EnterFoot(p,feet.Right,now,source);
+                if (feet.SplitLanding) Emit("split_landing",p,feet.Center,now,source);
+                if (landed[p])
+                {
+                    Emit("jump_landed",p,feet.Center,now,source);
+                    if (!StartCross(p,now,source)) Emit("stomp_unavailable",p,feet.Center,now,source);
+                }
+            }
+        }
+
+        private void EnterFoot(int p,GridCell cell,double now,string source)
+        {
+            if (!Inside(cell) || previousLeft[p].Equals(cell) || previousRight[p].Equals(cell)) return;
+            Emit("player_entered",p,cell,now,source,"foot_contact");
+            ResolveContact(p,cell,now,source);
         }
 
         public bool TryMove(int p, GridCell destination, double now, string source)
@@ -222,6 +275,12 @@ namespace XVArena
             if (Math.Abs(from.X - destination.X) + Math.Abs(from.Z - destination.Z) != 1) return false;
             Players[p] = destination;
             Emit("player_entered", p, destination, now, source, "from=" + from);
+            ResolveContact(p,destination,now,source);
+            return true;
+        }
+
+        private void ResolveContact(int p,GridCell destination,double now,string source)
+        {
             TileState t = At(destination);
             if (t.Phase == TilePhase.Broken) ApplyPenalty(p, destination, now, "hazard_entry");
             if (t.HasCrystal)
@@ -230,7 +289,6 @@ namespace XVArena
                 Emit("crystal_collected", p, destination, now, source, "score=" + Scores[p], 0, 0, t.CrystalId);
                 RefillCrystals(now);
             }
-            return true;
         }
 
         public bool HasActiveStomp(int p)
@@ -242,14 +300,22 @@ namespace XVArena
 
         public bool TryStomp(int p, double now, string source)
         {
+            if (Feet!=null) return false;
             Tick(now);
-            if (!Running || p < 0 || p > 1 || StompCharges[p] == 0) return false;
+            return StartCross(p,now,source);
+        }
+
+        private bool StartCross(int p, double now, string source)
+        {
+            if (!Running || p < 0 || p > 1) return false;
+            if (StompCharges[p] == 0) { LastStomp[p]=StompResult.NoCharge; return false; }
             GridCell center = Players[p];
-            if (At(center).Phase != TilePhase.Solid) return false;
+            if (At(center).Phase != TilePhase.Solid) { LastStomp[p]=StompResult.UnsafeCenter; return false; }
             var targets = CrossNeighbours(center);
             targets.RemoveAll(c => At(c).Phase != TilePhase.Solid);
             // Preserve other attacks' owners/timers and do not spend a charge on an empty cross.
-            if (targets.Count == 0) return false;
+            if (targets.Count == 0) { LastStomp[p]=StompResult.NoTargets; return false; }
+            LastStomp[p]=StompResult.Fired;
             long action = ++nextAction;
             if (StompCharges[p] == Rules.MaxStompCharges) NextChargeAt[p] = now + Rules.RechargeSeconds;
             StompCharges[p]--;
@@ -301,7 +367,7 @@ namespace XVArena
             return result;
         }
 
-        private void RefillCrystals(double now)
+        private void RefillCrystals(double now,bool initial=false)
         {
             int count = 0;
             var choices = new List<GridCell>();
@@ -309,7 +375,9 @@ namespace XVArena
             {
                 GridCell c = new GridCell(x, z); TileState t = At(c);
                 if (t.HasCrystal) count++;
-                else if (t.Phase == TilePhase.Solid && !Players[0].Equals(c) && !Players[1].Equals(c)) choices.Add(c);
+                else if (t.Phase == TilePhase.Solid && !Occupies(0,c) && !Occupies(1,c) &&
+                    (!initial || (!c.Equals(ArenaEntrance.Start(0,Rules.Columns,Rules.Rows)) &&
+                    !c.Equals(ArenaEntrance.Start(1,Rules.Columns,Rules.Rows))))) choices.Add(c);
             }
             while (count < Rules.CrystalCount && choices.Count > 0)
             {
