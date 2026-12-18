@@ -25,7 +25,7 @@ namespace XVArena.Editor
         private static readonly List<string> checks=new List<string>();
         private static readonly List<string> errors=new List<string>();
         private static readonly List<ArenaEvent> events=new List<ArenaEvent>();
-        private static readonly string[] images={"00_title.png","00_countdown.png","01_movement_score.png","04_cross_warning.png","04b_crack_growth.png","02_break.png","05_half_penalty.png","06_recharge.png","03_reset.png"};
+        private static readonly string[] images={"00_title.png","00_countdown.png","01_movement_score.png","04_cross_warning.png","04b_crack_growth.png","02_break.png","05_half_penalty.png","06_recharge.png","07_result.png","08_rematch.png","03_reset.png"};
 
         [MenuItem("XV Arena/Run Play Checks")]
         public static void Run()
@@ -73,7 +73,7 @@ namespace XVArena.Editor
                 if(stage==0)
                 {
                     game.NewRound(); model=game.Simulation;
-                    Require(!model.Running && game.Phase==RoundPhase.Title,"Expected title screen.");
+                    Require(!model.Running && game.Phase==RoundPhase.Title && !game.TryRematch(),"Expected title screen.");
                     stageTime=now; stage=-1;
                 }
                 else if(stage==-1 && now-stageTime>.3)
@@ -192,17 +192,47 @@ namespace XVArena.Editor
                 {
                     Require(now>=firstStomp+20,"Second recharge early.");
                     checks.Add("PASS second charge recovers after twenty seconds; capacity two.");
+                    Require(!game.TryRematch(),"Replay interrupted a live round.");
+                    // Shorten only the current test round. The next one uses the Inspector duration.
+                    model.Rules.RoundSeconds=now-model.StartedAt;
+                    stageTime=now; stage=8;
+                }
+                else if(stage==8 && !model.Running && now-stageTime>.25)
+                {
+                    Require(model.Result!=RoundResult.None,"Missing final result.");
+                    Require(game.transform.Find("Title, countdown and footsteps").GetComponent<MeshRenderer>().enabled,
+                        "The floor should display the final result independently of the HUD.");
+                    Capture("07_result.png"); stageTime=now; stage=9;
+                }
+                else if(stage==9 && now-stageTime>.3)
+                {
                     observedModel.Occurred-=Observe; observedModel=null;
+                    Require(game.TryRematch() && game.Phase==RoundPhase.Countdown,"Rematch should bypass the title.");
+                    Require(!game.Simulation.Running && !game.TryRematch(),"Repeated replay request reset the countdown.");
+                    stageTime=now; stage=10;
+                }
+                else if(stage==10 && now-stageTime>.25)
+                {
+                    Require(game.Phase==RoundPhase.Countdown && model.Result==RoundResult.None,"Result still present during replay.");
+                    Capture("08_rematch.png"); stage=11;
+                }
+                else if(stage==11 && model.Running)
+                {
+                    Require(now-stageTime>=3 && game.Phase==RoundPhase.Playing && model.Rules.RoundSeconds==game.roundSeconds,
+                        "Rematch must start after countdown with a full game clock.");
+                    Require(model.Scores.Sum()==0 && model.Players[0].Equals(ArenaEntrance.Start(0,game.columns,game.rows))
+                        && model.Players[1].Equals(ArenaEntrance.Start(1,game.columns,game.rows)),"Rematch must reset scores and positions.");
+                    checks.Add("PASS projected result, replay countdown, fresh scores, positions and clock.");
                     game.NewRound(); model=game.Simulation;
                     Require(!model.Running && game.Phase==RoundPhase.Title && model.Scores.All(s=>s==0) && model.StompCharges.All(s=>s==2),"Reset scores/charges failed.");
                     Require(model.Players[0].Equals(new GridCell(0,1)) && model.Players[1].Equals(new GridCell(model.Rules.Columns-1,model.Rules.Rows-2)),"Approach positions failed.");
                     Require(model.Tiles.Cast<TileState>().All(t=>t.Phase==TilePhase.Solid && t.CenterPulseUntil==0),"Reset tiles failed.");
                     Require(!model.IsInvulnerable(0,now) && !model.IsInvulnerable(1,now),"Reset immunity failed.");
                     checks.Add("PASS reset: positions, scores, all tiles, charges and immunity.");
-                    stageTime=now; stage=8;
+                    stageTime=now; stage=12;
                 }
-                else if(stage==8 && now-stageTime>.3) { Capture("03_reset.png"); stageTime=now;stage=9; }
-                else if(stage==9 && now-stageTime>1) Finish(errors.Count==0);
+                else if(stage==12 && now-stageTime>.3) { Capture("03_reset.png"); stageTime=now;stage=13; }
+                else if(stage==13 && now-stageTime>1) Finish(errors.Count==0);
             }
             catch(Exception ex) { errors.Add(ex.Message); Finish(false); }
         }

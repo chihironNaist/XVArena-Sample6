@@ -5,6 +5,7 @@ namespace XVArena
 {
     public enum TilePhase { Solid, Armed, Broken }
     public enum StompResult { None, Fired, NoCharge, UnsafeCenter, NoTargets }
+    public enum RoundResult { None, P1, P2, Draw }
 
     [Serializable]
     public sealed class ArenaRules
@@ -82,6 +83,7 @@ namespace XVArena
         public double[] NextChargeAt { get; private set; }
         public double[] InvulnerableUntil { get; private set; }
         public bool Running { get; private set; }
+        public RoundResult Result { get; private set; }
         public double StartedAt { get; private set; }
         public double EndsAt { get { return StartedAt + Rules.RoundSeconds; } }
         public event Action<ArenaEvent> Occurred;
@@ -108,6 +110,7 @@ namespace XVArena
             nextAction = 0; nextCrystal = 0;
             StartedAt = lastTime = now;
             Running = true;
+            Result = RoundResult.None;
             Tiles = new TileState[Rules.Columns, Rules.Rows];
             for (int z = 0; z < Rules.Rows; z++)
                 for (int x = 0; x < Rules.Columns; x++) Tiles[x, z] = new TileState();
@@ -156,7 +159,13 @@ namespace XVArena
             CheckTime(now);
             if (!Running) return;
             // Ending a round cancels pending actions, avoiding invisible post-round scoring.
-            if (now >= EndsAt) { End(now, "time_limit"); return; }
+            if (now >= EndsAt)
+            {
+                Result = Scores[0]==Scores[1] ? RoundResult.Draw :
+                    Scores[0]>Scores[1] ? RoundResult.P1 : RoundResult.P2;
+                End(now, "time_limit");
+                return;
+            }
             for (int p = 0; p < 2; p++)
             {
                 while (StompCharges[p] < Rules.MaxStompCharges && now >= NextChargeAt[p])

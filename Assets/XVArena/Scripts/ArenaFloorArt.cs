@@ -310,9 +310,8 @@ namespace XVArena
             Disk(at,(down ? .085f : .048f)*unit,White,tint);
         }
 
-        private void Countdown(ArenaEntrance entrance,Vector2 fromBlue)
+        private void Countdown(ArenaEntrance entrance)
         {
-            View(Vector2.zero,fromBlue);
             float r=.164f*Math.Min(width,height);
             Disk(Vector2.zero,r*1.32f,Alpha(Night,.97f),Alpha(Night,.84f),64);
             Arc(Vector2.zero,r,r*.028f,Alpha(Ice,.32f));
@@ -320,6 +319,27 @@ namespace XVArena
             Spark(Radial((.25f-entrance.Fraction)*Tau)*r,.099f*r,Gold);
             string number=entrance.Number==3 ? "3" : entrance.Number==2 ? "2" : "1";
             Word(number,Vector2.zero,r*(1.0f+.18f*(1-entrance.Fraction)),.17f,Gold,White,1.2f,.08f);
+        }
+
+        private void ResultBanner(RoundResult result,float span)
+        {
+            bool draw=result==RoundResult.Draw;
+            Color color=draw ? Gold : result==RoundResult.P1 ? team[0] : team[1];
+            string text=draw ? "DRAW" : result==RoundResult.P1 ? "WINNER P1" : "WINNER P2";
+            float halfWidth=(draw ? .34f : .5f)*span;
+            float halfHeight=.118f*span;
+            // Leave the final board visible around the text, with a dark backing over the tiles.
+            void Plate(float w,float h,Color bottom,Color top)
+            {
+                float inset=h*.48f;
+                Color middle=Color.Lerp(bottom,top,.5f);
+                Quad(V(-w+inset,-h),V(w-inset,-h),V(w,0),V(-w,0),bottom,middle);
+                Quad(V(-w,0),V(w,0),V(w-inset,h),V(-w+inset,h),middle,top);
+            }
+            Plate(halfWidth,halfHeight,color,Color.Lerp(color,White,.45f));
+            Plate(halfWidth-span*.006f,halfHeight-span*.005f,Night,new Color(.065f,.10f,.23f));
+            Headline(text,0,span*(draw ? .109f : .081f),1.20f,color);
+            Spark(V(0,halfHeight),span*.038f,Gold);
         }
 
         private void Step(int shoe,FootPoint sample,bool down,double now)
@@ -393,7 +413,13 @@ namespace XVArena
                     }
                 }
             }
-            else if (entrance.Phase==RoundPhase.Countdown) Countdown(entrance,fromBlue);
+            else if (entrance.Phase==RoundPhase.Countdown || game.Result!=RoundResult.None)
+            {
+                View(Vector2.zero,fromBlue);
+                if (entrance.Phase==RoundPhase.Countdown) Countdown(entrance);
+                else ResultBanner(game.Result,Math.Min((sideways ? height : width)*.91f,
+                                                      (sideways ? width : height)*1.22f));
+            }
             else if (game.Running)
             {
                 View(Vector2.zero,V(0,1));

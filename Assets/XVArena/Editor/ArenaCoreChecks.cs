@@ -96,6 +96,41 @@ namespace XVArena.Diagnostics
                 "8 cm accepts both jumps in the same round");
         }
 
+        private static void ResultChecks()
+        {
+            var game=New();
+            void Finish(int blue,int orange,RoundResult expected)
+            {
+                game.Reset(10);
+                game.Scores[0]=blue; game.Scores[1]=orange;
+                game.Tick(99.99);
+                Check(game.Running && game.Result==RoundResult.None,"no winner before time limit");
+                game.Tick(100);
+                Check(!game.Running && game.Result==expected,"winner at exactly 90 seconds");
+                game.Tick(105);
+                Check(game.Result==expected && game.Scores[0]==blue && game.Scores[1]==orange,"final scores persist");
+            }
+            Finish(7,3,RoundResult.P1);
+            Finish(2,6,RoundResult.P2);
+            Finish(0,0,RoundResult.Draw);
+            Finish(8,8,RoundResult.Draw);
+            game.Reset(110);
+            Check(game.Result==RoundResult.None && game.Scores.Sum()==0 && game.Remaining(110)==90,"reset clears result");
+            game.End(111,"restart");
+            Check(game.Result==RoundResult.None,"manual reset does not award a win");
+
+            var gate=ArenaEntrance.Rematch(120);
+            Check(gate.IsRematchCountdown && gate.Phase==RoundPhase.Countdown && gate.Number==3,"instant replay countdown");
+            gate.Update(120.99,true,true); Check(gate.Number==3,"first second of rematch");
+            gate.Update(121,true,true); Check(gate.Number==2,"rematch count 2");
+            gate.Update(122,true,true); Check(gate.Number==1,"rematch count 1");
+            gate.Update(123,true,true);
+            Check(!gate.IsRematchCountdown && gate.Phase==RoundPhase.Playing,"rematch starts after three seconds");
+            gate=ArenaEntrance.Rematch(130);
+            gate.Update(130.1,false,true);
+            Check(!gate.IsRematchCountdown && gate.Phase==RoundPhase.Title && gate.Number==0,"tracking loss cancels rematch");
+        }
+
         private static void EntranceChecks()
         {
             var gate=new ArenaEntrance();
@@ -435,7 +470,8 @@ namespace XVArena.Diagnostics
             Directory.Delete(dir);
             JumpChecks();
             EntranceChecks();
-            return "PASS: "+assertions+" assertions (cross, center, charge, immunity, penalty, overlap, paths, reset, CSV, feet, jumps, tuning, entrance, waves).";
+            ResultChecks();
+            return "PASS: "+assertions+" assertions (cross, center, charge, immunity, penalty, overlap, paths, reset, CSV, feet, jumps, tuning, entrance, waves, results, rematch).";
         }
     }
 }

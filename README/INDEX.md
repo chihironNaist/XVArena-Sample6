@@ -19,6 +19,7 @@
 | [Reports/2026-12-14_tuning/REPORT.md](Reports/2026-12-14_tuning/REPORT.md) | F3 からのジャンプ判定の調整・保存・復元と検証結果 |
 | [Reports/2026-12-14_entrance/REPORT.md](Reports/2026-12-14_entrance/REPORT.md) | タイトル、2人の開始位置、カウントダウン、歩行の波紋と動画プレビュー |
 | [Reports/2026-12-14_orientation/REPORT.md](Reports/2026-12-14_orientation/REPORT.md) | 床投影の向きと、入口側・オレンジ側から見た開始案内 |
+| [Reports/2026-12-18_rematch/REPORT.md](Reports/2026-12-18_rematch/REPORT.md) | 床面での勝敗表示と P キーでの再戦 |
 
 新しい作業の変更報告・検証ログ・画像は `README/Reports/<日付_作業名>/` に保存します。
 `Reports/2026-11-16_import/` は前回の記録です。古い配置の説明を含むため、現在の手順には上記文書を使ってください。

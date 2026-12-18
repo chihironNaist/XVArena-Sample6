@@ -11,6 +11,7 @@ namespace XVArena
         private readonly double[] arrived={double.NaN,double.NaN};
         private double countdownAt,last=double.NaN;
         public RoundPhase Phase { get; private set; }
+        public bool IsRematchCountdown { get; private set; }
         public int Number { get; private set; }
         public float Fraction { get; private set; }
         public float Progress(int player) => double.IsNaN(arrived[player]) ? 0 :
@@ -21,6 +22,12 @@ namespace XVArena
 
         public static bool OnPad(FootTracker tracker,GridCell pad) =>
             tracker.Sample.Tracked && tracker.Left.Equals(pad) && tracker.Right.Equals(pad);
+
+        // The operator has already requested a new round. Skip the two-pad hold.
+        public static ArenaEntrance Rematch(double now) => new ArenaEntrance
+        {
+            Phase=RoundPhase.Countdown, IsRematchCountdown=true, countdownAt=now, Number=3
+        };
 
         // Until calibration Height is the raw marker Y. Require four distinct, quiet
         // shoes at the correct pads. C remains available for asymmetric marker mounts.
@@ -59,6 +66,13 @@ namespace XVArena
         public void Update(double now,bool first,bool second)
         {
             if (Phase==RoundPhase.Playing) return;
+            if (IsRematchCountdown)
+            {
+                if (first && second) { AdvanceCountdown(now); return; }
+                // Tracking was lost. Fall back to the normal start procedure.
+                IsRematchCountdown=false;
+                Phase=RoundPhase.Title;
+            }
             if (now<last || now-last>1.1)
             {
                 arrived[0]=arrived[1]=double.NaN;
@@ -82,10 +96,16 @@ namespace XVArena
                 Phase=RoundPhase.Countdown;
                 countdownAt=now;
             }
+            AdvanceCountdown(now);
+        }
+
+        private void AdvanceCountdown(double now)
+        {
             double elapsed=now-countdownAt;
             if (elapsed>=3)
             {
                 Phase=RoundPhase.Playing;
+                IsRematchCountdown=false;
                 Number=0;
                 return;
             }
